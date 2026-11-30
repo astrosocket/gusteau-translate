@@ -94,7 +94,9 @@ class ConditionalRequiredAttributeTranslation(ConstantAttributeTranslation):
 
     _: KW_ONLY
     depends_on: str
+    """Dependent attibute to check for"""
     constant: InitVar[Any]
+    """Fallback constant"""
 
     def __post_init__(self, constant: Any):
         super().__post_init__(constant)
@@ -114,6 +116,7 @@ class UnitAttributeTranslation(ConditionalRequiredAttributeTranslation):
 
     _: KW_ONLY
     depends_on: str = ""
+    """Dependent attibute to check for"""
     a_scale: float = 0
     """The exponent of the scale factor for this unit type - sim code independent"""
     h_scale: float = 0
@@ -121,7 +124,7 @@ class UnitAttributeTranslation(ConditionalRequiredAttributeTranslation):
     quantity_name: str | None = None
     """
     Name to save this unit as in the quantities dict
-    Name will be prepended with U_, and the phyical quantity version prepended with
+    Name will be prepended with U_, and the physical quantity version prepended with
     U_p
     """
 
