@@ -5,7 +5,7 @@ from typing import cast
 
 import h5py
 
-from ..base_steps.base import LoadStep, SaveStep
+from ..base_steps.base import LoadStep, SaveStep, SkipStep
 from ..config import LOGGER_NAME
 from ..pipeline import NextStep
 from ..translation_base import (
@@ -44,6 +44,7 @@ class GroupTranslation(FieldTranslation):
                 f"Particle Group {self.name} must specify"
                 " the `description` and `tags` fields!"
             )
+        self.pipeline.append(CheckParticlesStep())
 
     @property
     def name(self) -> str:
@@ -74,6 +75,31 @@ class GroupLoadStep(LoadStep):
             )
             return
         LOGGER.debug(f"Loading group {field.input_path}")
+        next_step(context)
+
+
+@dataclass
+class CheckParticlesStep(SkipStep):
+    """Skip remaining pipeline if particle group and no particles"""
+
+    def __call__(self, context: TranslationContext, next_step: NextStep):
+        field = context.field
+        if not isinstance(field, GroupTranslation):
+            raise TranslationClassError(step=self, field=field)
+
+        if field.has_particles:
+            particle_group = field.output_path.removeprefix("/").split("/")[0]
+            p_idx = -1
+            for i, name in enumerate(context.quantities["Particle_names"]):
+                if name == particle_group:
+                    p_idx = i
+            particle_number = (
+                context.quantities["Particle_numbers"][p_idx] if p_idx >= 0 else -1
+            )
+            if particle_number <= 0:
+                super().__call__(context, next_step)
+                return
+
         next_step(context)
 
 
