@@ -4,7 +4,7 @@ import datetime
 import logging
 from dataclasses import KW_ONLY, InitVar, dataclass
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 import h5py
 import numpy as np
@@ -101,6 +101,35 @@ class ConditionalRequiredAttributeTranslation(ConstantAttributeTranslation):
         self.pipeline.remove("AttributeLoadStep")
         self.pipeline.append(ConditionalLoadStep())
         self.input_description = f"Dependent on {self.depends_on}, otherwise {constant}"
+
+
+@dataclass
+class UnitAttributeTranslation(ConditionalRequiredAttributeTranslation):
+    """
+    Common processing for the Unit_X_CGS and Unit_X_PhysCGS fields
+
+    The Unit_X_CGS translations have common processing steps and pipelines.
+    This groups them together to simplify the style files.
+    """
+
+    _: KW_ONLY
+    depends_on: str = ""
+    a_scale: float = 0
+    """The exponent of the scale factor for this unit type - sim code independent"""
+    h_scale: float = 0
+    """The exponent of the Hubble parameter for this unit type - sim code dependent"""
+    quantity_name: str | None = None
+    """
+    Name to save this unit as in the quantities dict
+    Name will be prepended with U_, and the phyical quantity version prepended with
+    U_p
+    """
+
+    def __post_init__(self, constant: Any):
+        self.depends_on = self.input_path if self.depends_on == "" else self.depends_on
+        super().__post_init__(constant)
+        self.pipeline.remove("AttributeSaveStep")
+        self.pipeline.append(PhysicalUnitSaveStep())
 
 
 @dataclass
@@ -354,6 +383,69 @@ class AttributeSaveStep(SaveStep):
             for partfile_path in context.partfile_paths:
                 with h5py.File(partfile_path, "a") as outfile:
                     _save_attribute(outfile, field)
+
+        field.value = None
+        next_step(context)
+
+
+def _compute_phys_version(outfile: h5py.File, field: UnitAttributeTranslation) -> float:
+    """Compute the physical unit version of the Unit_X_CGS field"""
+    cosmo_attrs = cast(h5py.AttributeManager, outfile["/Cosmology"].attrs)
+    if "Is_cosmological" not in cosmo_attrs:
+        raise TranslationError(
+            "Defining physical unit conversion before Cosmology group saved."
+        )
+    # Error instead of using .get so we know what to use for defaults
+    is_cosmological = cosmo_attrs["Is_cosmological"]
+    value = field.value
+    if is_cosmological:
+        # Should only rescale by a if cosmological sim, otherwise it's purely
+        # informative. This is sim code independent
+        a = cosmo_attrs["Scale_factor"]
+        value *= a**field.a_scale
+    # For h, we need to rely on h_scale; whether h is present in the Unit_X term
+    # depends on the sim code.
+    h = cosmo_attrs.get("h", 1)
+    value *= h**field.h_scale
+    return value
+
+
+@dataclass
+class PhysicalUnitSaveStep(AttributeSaveStep):
+    """Save Unit_X* type outputs and adds appropriate quanties to context"""
+
+    def __call__(self, context: TranslationContext, next_step: NextStep):
+        field = context.field
+
+        if not isinstance(field, UnitAttributeTranslation):
+            raise TranslationClassError(step=self, field=field)
+
+        phys_path = field.output_path.replace("CGS", "PhysCGS")
+        paths = [field.output_path, phys_path]
+        values = [field.value, _compute_phys_version(context.outfile, field)]
+        prefixes = ["U_", "U_p"]
+
+        for p, v, prefix in zip(paths, values, prefixes, strict=True):
+            field.output_path = p
+            field.value = v
+            path, name = _save_attribute(context.outfile, field)
+            LOGGER.debug(f"Saving attribute {name}={field.value} on {path}")
+
+            if (
+                context.options.num_partfiles > 1
+                and field.output_path != "/Header.File_index"
+            ):
+                # only do this if we actually have more than one output file and this
+                # isn't the file index
+                # We skip the file index because it's already been written out
+                for partfile_path in context.partfile_paths:
+                    with h5py.File(partfile_path, "a") as outfile:
+                        _save_attribute(outfile, field)
+
+            if field.quantity_name is not None:
+                qfield = f"{prefix}{field.quantity_name}"
+                LOGGER.log(DDEBUG, f"Adding {qfield}={v} to quantities")
+                context.quantities[qfield] = v
 
         field.value = None
         next_step(context)

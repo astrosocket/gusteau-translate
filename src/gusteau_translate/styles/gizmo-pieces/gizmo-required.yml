@@ -576,76 +576,40 @@ RunInfo:
 
 Units:
   Unit_current_CGS:
+    input_path: /Header.UnitCurrent_In_CGS # No actual equivalent
     constant: 1
-    type: ConstantAttributeTranslation
-    pipeline:
-      SaveQuantityStep: {name: U_I}
+    quantity_name: I
+    type: UnitAttributeTranslation
   Unit_length_CGS:
-    input_path: "/Header.UnitLength_In_CGS"
-    type: AttributeTranslation
-    pipeline:
-      SaveQuantityStep: {name: U_L}
+    input_path: /Header.UnitLength_In_CGS
+    constant: 3.085678e21  # 1 kpc - default for GIZMO
+    quantity_name: L
+    a_scale: 1
+    h_scale: -1
+    type: UnitAttributeTranslation
   Unit_mass_CGS:
-    input_path: "/Header.UnitMass_In_CGS"
-    type: AttributeTranslation
-    pipeline:
-      SaveQuantityStep: {name: U_M}
+    input_path: /Header.UnitMass_In_CGS
+    constant: 1.989e43  # 1e10 Msun - default for GIZMO
+    quantity_name: M
+    h_scale: -1
+    type: UnitAttributeTranslation
   Unit_temperature_CGS:
+    input_path: /Header.UnitTemperature_In_CGS # No actual equivalent
     constant: 1
-    type: ConstantAttributeTranslation
-    pipeline:
-      SaveQuantityStep: {name: U_T}
+    quantity_name: T
+    type: UnitAttributeTranslation
   Unit_time_CGS:
-    input_path: "/Header.UnitVelocity_In_CGS"
-    type: AttributeTranslation
+    input_path: /Header.UnitVelocity_In_CGS
+    constant: 1.0e5  # 1 km/s - default for GIZMO
+    quantity_name: t
+    type: UnitAttributeTranslation
     pipeline:
-      Math2Step: {equation: "y/x", external: "/Header.UnitLength_In_CGS"}
+      Math2Step:
+        equation: "y/x"
+        external: "/Header.UnitLength_In_CGS"
+        fallback: {/Header.UnitLength_In_CGS: U_L}
       SaveQuantityStep: {name: U_t}
   Gravitational_constant:
     # Note the typo:
     input_path: "/Header.Gravitational_Constant_In_Code_Inits"
     type: AttributeTranslation
-  Unit_current_PhysCGS:
-    constant: 1
-    type: ConstantAttributeTranslation
-    pipeline:
-      SaveQuantityStep: {name: U_pI}
-  Unit_length_PhysCGS:
-    input_path: "/Header.UnitLength_In_CGS"
-    type: AttributeTranslation
-    pipeline:
-      Math2Step:
-        equation: "x/y * (y1 * y2 + (1 - y2) )"
-        external:
-          - "/Header.HubbleParam"
-          - "/Header.Time" # Scale-factor in comoving runs
-          - "/Header.ComovingIntegrationOn"
-      SaveQuantityStep: {name: U_pL}
-  Unit_mass_PhysCGS:
-    input_path: "/Header.UnitMass_In_CGS"
-    type: AttributeTranslation
-    pipeline:
-      Math2Step:
-        equation: "x / y"
-        external:
-          - "/Header.HubbleParam"
-      SaveQuantityStep: {name: U_pM}
-  Unit_temperature_PhysCGS:
-    constant: 1
-    type: ConstantAttributeTranslation
-    pipeline:
-      SaveQuantityStep: {name: U_pT}
-  Unit_time_PhysCGS:
-    input_path: "/Header.UnitVelocity_In_CGS"
-    type: AttributeTranslation
-    pipeline:
-      Math2Step:
-        # (U_L / h * (a*C + (1-C))) / (U_V * (sqrt(a) * C + (1-C)))
-        equation: >
-          "(y / y2 * (y1 * y3 + (1 - y3)))/(x * (np.sqrt(y1) * y3 + (1 - y3)))"
-        external:
-          - "/Header.UnitLength_In_CGS" # y
-          - "/Header.Time" # y1 (scale_factor if ComovingIntegrationOn)
-          - "/Header.HubbleParam" # y2
-          - "/Header.ComovingIntegrationOn" # y3
-      SaveQuantityStep: {name: U_pt}
