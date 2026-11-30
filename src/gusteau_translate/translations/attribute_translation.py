@@ -72,7 +72,6 @@ class ConstantAttributeTranslation(AttributeTranslation):
 
     def __post_init__(self, constant: Any):
         super().__post_init__()
-        self.input_path = ""
         # don't need to load anything
         self.pipeline.remove("AttributeLoadStep")
         self._value = _process_constant(
