@@ -322,7 +322,7 @@ class ConditionalLoadStep(AttributeLoadStep):
             force_scalar=True,
         )
 
-        if dep_field:
+        if dep_field is not None:
             LOGGER.log(
                 DDEBUG,
                 (
@@ -341,7 +341,7 @@ class ConditionalLoadStep(AttributeLoadStep):
             LOGGER.log(
                 DDEBUG,
                 (
-                    f"Conditional field {field.depends_on} False/None,"
+                    f"Conditional field {field.depends_on} not provided,"
                     " using constant {field._value}"
                 ),
             )
