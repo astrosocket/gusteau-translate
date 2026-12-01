@@ -89,9 +89,10 @@ class ConstantAttributeTranslation(AttributeTranslation):
 @dataclass
 class ConditionalRequiredAttributeTranslation(ConstantAttributeTranslation):
     """
-    Attributes that are only present if another attribute is true
+    Attributes that are only present if another attribute is present
 
-    If the attribute is not present, fall back to constant value
+    If the attribute is not present, fall back to constant value.
+    Note: depends_on attribute must be convertable to a scalar.
     """
 
     _: KW_ONLY
