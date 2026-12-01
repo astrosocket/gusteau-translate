@@ -1,10 +1,8 @@
 import argparse
-import contextlib
 import importlib.util
 import logging
 import sys
 from pathlib import Path
-from typing import Literal
 
 __lazy_modules__ = ["packingcubes"]
 import ruamel.yaml as pyyaml
@@ -356,7 +354,7 @@ def get_translation(
     )
 
 
-def translate(snapshot: Snapshot, args: argparse.Namespace) -> Literal[True]:
+def translate(snapshot: Snapshot, args: argparse.Namespace) -> bool:
     """Translate the provided snapshot
 
     Parameters
@@ -370,7 +368,7 @@ def translate(snapshot: Snapshot, args: argparse.Namespace) -> Literal[True]:
     Returns
     -------
     :
-        If the snapshot was translated without errors
+        True if the snapshot was translated without errors
 
     Raises
     ------
@@ -414,12 +412,14 @@ def translate(snapshot: Snapshot, args: argparse.Namespace) -> Literal[True]:
 
     translation = get_translation(args.translation, options)
 
-    with contextlib.suppress(DiagnosticWarning):
+    try:
         return snapshot.translate(
             translation,
             args.output,
             options=options,
         )
+    except DiagnosticWarning:
+        return False
 
 
 def validate(snapshot: Snapshot, args: argparse.Namespace) -> bool:
@@ -447,7 +447,9 @@ def validate(snapshot: Snapshot, args: argparse.Namespace) -> bool:
 
 
 def translate_and_validate(snapshot: Snapshot, args: argparse.Namespace) -> bool:
-    translate(snapshot, args)
+    translated = translate(snapshot, args)
+    if not translated:
+        return False
     out_snapshot = Snapshot(args.output)
     return validate(out_snapshot, args)
 
@@ -465,7 +467,8 @@ def cli(argv: list[str] | None = None) -> bool:
     Returns
     -------
     :
-        `True` if translation and/or validation are successful
+        `False` if translation and/or validation are successful (following
+        standard CLI exit status)
 
     """
     logging.basicConfig(stream=sys.stdout)
@@ -478,7 +481,7 @@ def cli(argv: list[str] | None = None) -> bool:
 
     snapshot = Snapshot(args.input)
 
-    return args.subcommand(snapshot, args)
+    return not args.subcommand(snapshot, args)
 
 
 if __name__ == "__main__":
