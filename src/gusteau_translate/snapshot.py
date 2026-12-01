@@ -34,6 +34,7 @@ from .specification import (
     ValidationError,
     get_spec_from_version,
     h5type,
+    tag_defs,
     visit_all,
 )
 from .translation_base import (
@@ -420,6 +421,44 @@ def _fix_header_numbers(outfile: h5py.File, options: TranslationOptions):
     header["NumPart_ThisFile"] = NumPart_Total.astype(np.uint32)
 
 
+def _check_possible_tags(context: TranslationContext):
+    to_check = cast(
+        list[GroupTranslation], context.quantities.setdefault("possible_tags", [])
+    )
+
+    def _check_possible(context: TranslationContext, field: GroupTranslation):
+        """Check an individual GroupTranslation's possible tags"""
+        possible_tags = field.possible_tags
+        if possible_tags is None:
+            return
+        group = context.outfile[field.output_path]
+        tags = set(group.attrs["Tags"])
+        LOGGER.debug(f"Checking possible tags for {field.name}")
+        info = {"paths": set(), "violations": []}
+        for tag in possible_tags:
+            tag_spec = tag_defs.get(tag.lower())
+            if tag_spec is None:
+                LOGGER.debug(f"Unknown tag {tag}. Skipping validation")
+                continue
+            try:
+                tag_spec.validate(group, validation_info=info)
+            except ValidationError as VE:
+                LOGGER.debug(f"{tag} validation failed: {VE}")
+                continue
+            LOGGER.debug(f"Adding possible tag {tag}")
+            tags.add(tag)
+        group.attrs["Tags"] = list(tags)
+
+    for gt in to_check:
+        try:
+            _check_possible(context, gt)
+        except Exception as error:
+            if context.options.diagnostic:
+                LOGGER.error(str(error))
+                raise DiagnosticWarning(error) from error
+            raise error
+
+
 class Snapshot:
     path: Path
     """Path to this snapshot file"""
@@ -605,6 +644,9 @@ class Snapshot:
 
             LOGGER.info("Updating particle group numbers")
             _write_particle_group_field_numbers(context)
+
+            LOGGER.info("Validating possible tags")
+            _check_possible_tags(context)
 
             # Logging statement handled in function
             copy_cell_structure_to_partfiles(outfile, partfile_paths)

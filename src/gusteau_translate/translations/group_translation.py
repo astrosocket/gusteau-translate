@@ -31,7 +31,14 @@ class GroupTranslation(FieldTranslation):
     tags: list[str] | None = None
     """
     List of tags on this group. Must be provided (but can be empty) if 
-    has_particles is True
+    has_particles is True. All tags listed here must always be satisfied.
+    See Also: possible_tags
+    """
+    possible_tags: list[str] | None = None
+    """
+    List of potential tags on this group. Tags in this list may not be valid
+    depending on presence/absence of children and will be removed from the final
+    list so. 
     """
 
     def __post_init__(self):
@@ -45,6 +52,7 @@ class GroupTranslation(FieldTranslation):
                 " the `description` and `tags` fields!"
             )
         self.pipeline.append(CheckParticlesStep())
+        self.pipeline.append(AddPossibleTags())
 
     @property
     def name(self) -> str:
@@ -99,6 +107,21 @@ class CheckParticlesStep(SkipStep):
             if particle_number <= 0:
                 super().__call__(context, next_step)
                 return
+
+        next_step(context)
+
+
+@dataclass
+class AddPossibleTags(TranslationStep):
+    """Add possible tags to the map of tags to be checked later"""
+
+    def __call__(self, context: TranslationContext, next_step: NextStep):
+        field = context.field
+        if not isinstance(field, GroupTranslation):
+            raise TranslationClassError(step=self, field=field)
+
+        if field.possible_tags:
+            context.quantities.setdefault("possible_tags", []).append(field)
 
         next_step(context)
 
