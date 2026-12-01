@@ -1,0 +1,241 @@
+# Translation style piece for star particles from GIZMO snapshots
+# Version: v0.1.0
+
+PartType4:
+  output_path: /Stars
+  type: GroupTranslation
+  has_particles: true
+  description: "Stellar particles formed from gas during the simulation"
+  tags:
+    - Particles
+    - Massive
+    - MassFraction
+  possible_tags:
+    - Potential
+    - Merge-split
+  pipeline:
+    LinkStep:
+      path: /PartType4
+  children:
+    # Attributes
+    Aliases:
+      constant: ["PartType4"]
+      type: ConstantAttributeTranslation
+
+    # Groups
+    MassFractions:
+      description: "Mass fraction-based chemical abundances"
+      tags: []
+      type: CreateGroupTranslation
+    Subgrid:
+      description: >-
+        This subgroup is the primary location to store miscellaneous subgrid
+        quantities
+      tags: []
+      type: CreateGroupTranslation
+
+    # Datasets
+    Coordinates:
+      description: >-
+        [N,3] array where N is the number of star particles (of the given
+        type). Elements [i,0], [i,1], [i,2] give the x, y, z (respectively)
+        coordinate positions of particle "i" in code units
+      units: "U_L"
+      a_scale: 1
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    Velocities:
+      description: >-
+        Spatial velocity. Note that this is stored multiplied by sqrt(a) for
+        cosmological runs
+      units: "U_V"
+      a_scale: 0.5
+      type: ParticleDatasetTranslation
+    Masses:
+      description: >-
+        [N] array of star particle masses (in code units). Note that this
+        decreases over time as the star returns mass to the ISM
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleIDs:
+      description: >-
+        [N] array with the unique integer ID for every star particle.
+        These are the same across snapshots, and can be used to link particles
+        across time. Note that star particles retain the ID of the parent gas
+        particle from which they formed.
+      type: ParticleDatasetTranslation
+      pipeline:
+        # Since star particles retain the ParticleID of their progenitor gas
+        # particle, the IDs double as progenitor IDs
+        LinkStep:
+          path: /Stars/ProgenitorParticleIDs
+    StellarFormationTime:
+      description: >-
+        [N] array, the code "Time" when the star particle formed. For
+        cosmological runs this is the scale factor (a_form = 1/(1+z_form)) at
+        the redshift when the star formed; for non-cosmological runs it is the
+        time (in code units) when the star formed
+      output_path: StellarFormationTimes
+      type: ParticleDatasetTranslation
+    Potential:
+      description: >-
+        Gravitational potential energy.
+      output_path: Potentials
+      units: "(U_V)**2"
+      a_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleChildIDsNumber:
+      output_path: SplitTrees
+      description: >-
+        [N] array with a unique sub-number for each parent ParticleID.
+        This distinguishes the different split particles so you can follow them
+        subsequently in time.
+      type: ParticleDatasetTranslation
+    ParticleIDGenerationNumber:
+      output_path: SplitCounts
+      description: >-
+        [N] array saying which generation the particle comes from (how many
+        generations of splits have occurred from the ICs to produce the given
+        particle, along that particles ancestor history
+      type: ParticleDatasetTranslation
+
+
+# The Metallicity array columns are more conveniently arranged by output field
+# Note that we already created the group above, otherwise we'd need to create
+# it here
+Stars:
+  MassFractions:
+    Total:
+      input_path: /PartType4/Metallicity
+      columns: 0
+      description: >-
+        [N] array, total metal mass fraction (everything not H or He) of each
+        star particle, inherited from its progenitor gas element at the time
+        of formation. Is NOT in solar units
+      type: ParticleDatasetTranslation
+    Helium:
+      input_path: /PartType4/Metallicity
+      columns: 1
+      description: "[N] array, helium mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Carbon:
+      input_path: /PartType4/Metallicity
+      columns: 2
+      description: "[N] array, carbon mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Nitrogen:
+      input_path: /PartType4/Metallicity
+      columns: 3
+      description: "[N] array, nitrogen mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Oxygen:
+      input_path: /PartType4/Metallicity
+      columns: 4
+      description: "[N] array, oxygen mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Neon:
+      input_path: /PartType4/Metallicity
+      columns: 5
+      description: "[N] array, neon mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Magnesium:
+      input_path: /PartType4/Metallicity
+      columns: 6
+      description: "[N] array, magnesium mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Silicon:
+      input_path: /PartType4/Metallicity
+      columns: 7
+      description: "[N] array, silicon mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Sulfur:
+      input_path: /PartType4/Metallicity
+      columns: 8
+      description: "[N] array, sulfur mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Calcium:
+      input_path: /PartType4/Metallicity
+      columns: 9
+      description: "[N] array, calcium mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Iron:
+      input_path: /PartType4/Metallicity
+      columns: 10
+      description: "[N] array, iron mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+  # The following 4 columns of the Metallicity array are r-process counts
+  # material. Their exact normalization is not documented in the GIZMO
+  # notes or the FIRE-2 data release paper
+  RProcess1:
+    input_path: /PartType4/Metallicity
+    columns: 11
+    output_path: Subgrid/RProcess1
+    description: >-
+      [N] array, first r-process count (Metallicity column 11)
+      of each star particle
+    type: ParticleDatasetTranslation
+  RProcess2:
+    input_path: /PartType4/Metallicity
+    columns: 12
+    output_path: Subgrid/RProcess2
+    description: >-
+      [N] array, second r-process count (Metallicity column 12)
+      of each star particle
+    type: ParticleDatasetTranslation
+  RProcess3:
+    input_path: /PartType4/Metallicity
+    columns: 13
+    output_path: Subgrid/RProcess3
+    description: >-
+      [N] array, third r-process count (Metallicity column 13)
+      of each star particle
+    type: ParticleDatasetTranslation
+  RProcess4:
+    input_path: /PartType4/Metallicity
+    columns: 14
+    output_path: Subgrid/RProcess4
+    description: >-
+      [N] array, fourth r-process count (Metallicity column 14)
+      of each star particle
+    type: ParticleDatasetTranslation

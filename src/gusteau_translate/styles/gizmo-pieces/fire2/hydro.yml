@@ -1,0 +1,289 @@
+# Translation style piece for gas (hydro) particles from GIZMO snapshots
+# This assumes cooling and star formation are enabled (i.e. the standard
+# FIRE-style gas physics fields are present). Fields which are only present
+# with additional physics modules are handled by dependent styles.
+# Version: v0.1.0
+
+PartType0:
+  output_path: /Gas
+  type: GroupTranslation
+  has_particles: true
+  description: >-
+    Gas particles/cells with hydrodynamics, radiative cooling, and star
+    formation
+  tags:
+    - Particles
+    - Massive
+    - Hydro
+    - Abundance
+    - MassFraction
+  possible_tags:
+    - Potential
+  pipeline:
+    LinkStep:
+      path: /PartType0
+  children:
+    # Attributes
+    Aliases:
+      constant: ["PartType0"]
+      type: ConstantAttributeTranslation
+
+    # Groups
+    Abundances:
+      description: "Normalized abundance-based chemical quantities"
+      tags: []
+      type: CreateGroupTranslation
+    MassFractions:
+      description: "Mass fraction-based chemical abundances"
+      tags: []
+      type: CreateGroupTranslation
+    Subgrid:
+      description: >-
+        This subgroup is the primary location to store miscellaneous subgrid
+        quantities
+      tags: []
+      type: CreateGroupTranslation
+
+    # Datasets
+    Coordinates:
+      description: >-
+        [N,3] array where N is the number of gas particles (of the given
+        type). Elements [i,0], [i,1], [i,2] give the x, y, z (respectively)
+        coordinate positions of particle "i" in code units
+      units: "U_L"
+      a_scale: 1
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    Velocities:
+      description: >-
+        Spatial velocity. Note that this is stored multiplied by sqrt(a) for
+        cosmological runs
+      units: "U_V"
+      a_scale: 0.5
+      type: ParticleDatasetTranslation
+    Masses:
+      description: >-
+        [N] array of gas particle masses (in code units)
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleIDs:
+      description: >-
+        [N] array with the unique integer ID for every gas particle.
+        These are the same across snapshots, and can be used to link particles
+        across time.
+      type: ParticleDatasetTranslation
+    Density:
+      description: >-
+        [N] array, code-calculated gas density at the coordinate position of
+        the resolution element. The effective volume of an element is given by
+        its mass divided by its density
+      output_path: Densities
+      units: "U_M / U_L**3"
+      a_scale: -3
+      h_scale: 2
+      type: ParticleDatasetTranslation
+    InternalEnergy:
+      description: >-
+        [N] array, gas specific internal energy (internal energy per unit
+        mass), in code units of velocity squared
+      output_path: InternalEnergies
+      units: "(U_V)**2"
+      type: ParticleDatasetTranslation
+    SmoothingLength:
+      description: >-
+        [N] array, radius of compact support of the hydrodynamic kernel for
+        each gas element (called the "smoothing length" for historical
+        compatibility with SPH, even though there is no smoothing within the
+        kernel for the meshless methods), in code length units
+      output_path: KernelLengths
+      units: "U_L"
+      a_scale: 1
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    StarFormationRate:
+      description: >-
+        [N] array, instantaneous star formation rate of each gas element, in
+        solar masses per year (including any star formation thresholds)
+      output_path: StarFormationRates
+      units: "Msun/yr"
+      type: ParticleDatasetTranslation
+    Potential:
+      description: >-
+        Gravitational potential energy.
+      output_path: Potentials
+      units: "(U_V)**2"
+      a_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleChildIDsNumber:
+      output_path: SplitTrees
+      description: >-
+        [N] array with a unique sub-number for each parent ParticleID.
+        This distinguishes the different split particles so you can follow them
+        subsequently in time.
+      type: ParticleDatasetTranslation
+    ParticleIDGenerationNumber:
+      output_path: SplitCounts
+      description: >-
+        [N] array saying which generation the particle comes from (how many
+        generations of splits have occurred from the ICs to produce the given
+        particle, along that particles ancestor history
+      type: ParticleDatasetTranslation
+    ElectronAbundance:
+      description: >-
+        [N] array, mean free-electron number per proton (hydrogen nucleon),
+        averaged over the mass of the gas element
+      output_path: Abundances/Electrons
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Hydrogen"]
+          type: ConstantAttributeTranslation
+    NeutralHydrogenAbundance:
+      description: >-
+        [N] array, neutral hydrogen fraction (between 0 and 1) of the gas
+      output_path: Abundances/NeutralHydrogen
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Hydrogen"]
+          type: ConstantAttributeTranslation
+
+
+# The Metallicity array columns are more conveniently arranged by output field
+# Note that we already created the group above, otherwise we'd need to create
+# it here
+Gas:
+  MassFractions:
+    Total:
+      input_path: /PartType0/Metallicity
+      columns: 0
+      description: >-
+        [N] array, total metal mass fraction (everything not H or He) of each
+        gas element. Is NOT in solar units
+      type: ParticleDatasetTranslation
+    Helium:
+      input_path: /PartType0/Metallicity
+      columns: 1
+      description: "[N] array, helium mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Carbon:
+      input_path: /PartType0/Metallicity
+      columns: 2
+      description: "[N] array, carbon mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Nitrogen:
+      input_path: /PartType0/Metallicity
+      columns: 3
+      description: "[N] array, nitrogen mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Oxygen:
+      input_path: /PartType0/Metallicity
+      columns: 4
+      description: "[N] array, oxygen mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Neon:
+      input_path: /PartType0/Metallicity
+      columns: 5
+      description: "[N] array, neon mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Magnesium:
+      input_path: /PartType0/Metallicity
+      columns: 6
+      description: "[N] array, magnesium mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Silicon:
+      input_path: /PartType0/Metallicity
+      columns: 7
+      description: "[N] array, silicon mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Sulfur:
+      input_path: /PartType0/Metallicity
+      columns: 8
+      description: "[N] array, sulfur mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Calcium:
+      input_path: /PartType0/Metallicity
+      columns: 9
+      description: "[N] array, calcium mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Iron:
+      input_path: /PartType0/Metallicity
+      columns: 10
+      description: "[N] array, iron mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+  # The following 4 columns of the Metallicity array are r-process counts
+  # material. Their exact normalization is not documented in the GIZMO
+  # notes or the FIRE-2 data release paper
+  RProcess1:
+    input_path: /PartType0/Metallicity
+    columns: 11
+    output_path: Subgrid/RProcess1
+    description: >-
+      [N] array, first r-process count (Metallicity column 11)
+      of each gas element
+    type: ParticleDatasetTranslation
+  RProcess2:
+    input_path: /PartType0/Metallicity
+    columns: 12
+    output_path: Subgrid/RProcess2
+    description: >-
+      [N] array, second r-process count (Metallicity column 12)
+      of each gas element
+    type: ParticleDatasetTranslation
+  RProcess3:
+    input_path: /PartType0/Metallicity
+    columns: 13
+    output_path: Subgrid/RProcess3
+    description: >-
+      [N] array, third r-process count (Metallicity column 13)
+      of each gas element
+    type: ParticleDatasetTranslation
+  RProcess4:
+    input_path: /PartType0/Metallicity
+    columns: 14
+    output_path: Subgrid/RProcess4
+    description: >-
+      [N] array, fourth r-process count (Metallicity column 14)
+      of each gas element
+    type: ParticleDatasetTranslation

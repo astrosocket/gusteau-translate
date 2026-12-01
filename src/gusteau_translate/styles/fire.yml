@@ -1,12 +1,29 @@
-# Translation style for FIRE snapshots
-# This will contain modifications to the gizmo base style from the FIRE
-# collaboration.
+# Translation style for FIRE-2 snapshots
+# This is based on the FIRE-2 data release format (Wetzel et al. 2023,
+# ApJS 265:44) and the FIRE-2 physics paper (Hopkins et al. 2018, MNRAS 480,
+# 800), modified from the gizmo base style for the FIRE collaboration.
 # Version: v0.1.0
 
 # Options are specified in the GUSTEAU group
 # This section should **not** be read as part of the specification
 GUSTEAU:
-  depends-on: gizmo
+  depends-on:
+    - gizmo-pieces/gizmo-required-old
+    - gizmo-pieces/fire2/hydro
+    - gizmo-pieces/gizmo-dm
+    - gizmo-pieces/gizmo-dm-lowres
+    - gizmo-pieces/fire2/stars
+    - gizmo-pieces/fire2/bh
+  pipeline_class_additions:
+    # Steps to add to every translation that has the listed (super)class
+    ParticleDatasetTranslation:
+      - ParseUnitsStep
+
+  # pipeline_path_additions:
+    # Steps to add to every translation whose **output** path matches
+    # Patterns are matched a la pathlib's
+    # [full_match](https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.full_match)
+    # with case-sensitive set to True
 
 
 # The following fields are in GUSTEAU Spec order (header first, then other
@@ -19,3 +36,39 @@ Header:
   Code: {constant: FIRE, type: ConstantAttributeTranslation}
   Source: {constant: fire, type: ConstantAttributeTranslation}
   Source_file: {file_path: fire, type: FileContentsTranslation}
+  Particle_names:
+    # FIRE-2 zoom-in simulations may contain low-resolution dark matter
+    # (PartType2) beyond the high-resolution region. PartType3 is not
+    # expected in FIRE-2 snapshots, so it is ignored.
+    constant:
+      - Gas
+      - DarkMatter
+      - LowResDarkMatter
+      - Unused
+      - Stars
+      - BlackHoles
+    type: ConstantAttributeTranslation
+    pipeline:
+      MaskParticlesStep: {ignore: [3]}
+      SaveQuantityStep: {name: Particle_names}
+  Particle_numbers:
+    input_path: /Header.NumPart_Total
+    type: AttributeTranslation
+    dtype: uint64
+    pipeline:
+      Math2Step:
+        priority: 1
+        equation: "2**32 * np.uint64(y) + x"
+        external: /Header.NumPart_Total_HighWord
+      MaskParticlesStep: {priority: 2, ignore: [3]}
+      SaveQuantityStep: {name: Particle_numbers}
+  Initial_mass_table:
+    input_path: /Header.MassTable
+    type: AttributeTranslation
+    pipeline:
+      MaskParticlesStep: {ignore: [3]}
+  Part_type_mapping:
+    constant: [0, 1, 2, -1, 4, 5]
+    type: ConstantAttributeTranslation
+    pipeline:
+      MapParticlesStep: {ignore: [3]}
