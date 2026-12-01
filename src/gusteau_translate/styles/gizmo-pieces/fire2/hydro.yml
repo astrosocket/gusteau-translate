@@ -37,12 +37,6 @@ PartType0:
       description: "Mass fraction-based chemical abundances"
       tags: []
       type: CreateGroupTranslation
-    Subgrid:
-      description: >-
-        This subgroup is the primary location to store miscellaneous subgrid
-        quantities
-      tags: []
-      type: CreateGroupTranslation
 
     # Datasets
     Coordinates:
@@ -142,148 +136,9 @@ PartType0:
     NeutralHydrogenAbundance:
       description: >-
         [N] array, neutral hydrogen fraction (between 0 and 1) of the gas
-      output_path: Abundances/NeutralHydrogen
+      output_path: Abundances/Hydrogen
       type: ParticleDatasetTranslation
       children:
         Denominator_species:
           constant: ["Hydrogen"]
           type: ConstantAttributeTranslation
-
-
-# The Metallicity array columns are more conveniently arranged by output field
-# Note that we already created the group above, otherwise we'd need to create
-# it here
-Gas:
-  MassFractions:
-    Total:
-      input_path: /PartType0/Metallicity
-      columns: 0
-      description: >-
-        [N] array, total metal mass fraction (everything not H or He) of each
-        gas element. Is NOT in solar units
-      type: ParticleDatasetTranslation
-    Helium:
-      input_path: /PartType0/Metallicity
-      columns: 1
-      description: "[N] array, helium mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Carbon:
-      input_path: /PartType0/Metallicity
-      columns: 2
-      description: "[N] array, carbon mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Nitrogen:
-      input_path: /PartType0/Metallicity
-      columns: 3
-      description: "[N] array, nitrogen mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Oxygen:
-      input_path: /PartType0/Metallicity
-      columns: 4
-      description: "[N] array, oxygen mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Neon:
-      input_path: /PartType0/Metallicity
-      columns: 5
-      description: "[N] array, neon mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Magnesium:
-      input_path: /PartType0/Metallicity
-      columns: 6
-      description: "[N] array, magnesium mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Silicon:
-      input_path: /PartType0/Metallicity
-      columns: 7
-      description: "[N] array, silicon mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Sulfur:
-      input_path: /PartType0/Metallicity
-      columns: 8
-      description: "[N] array, sulfur mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Calcium:
-      input_path: /PartType0/Metallicity
-      columns: 9
-      description: "[N] array, calcium mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-    Iron:
-      input_path: /PartType0/Metallicity
-      columns: 10
-      description: "[N] array, iron mass fraction of each gas element"
-      type: ParticleDatasetTranslation
-      children:
-        Denominator_species:
-          constant: ["Total"]
-          type: ConstantAttributeTranslation
-  # The following 4 columns of the Metallicity array are r-process counts
-  # material. Their exact normalization is not documented in the GIZMO
-  # notes or the FIRE-2 data release paper
-  RProcess1:
-    input_path: /PartType0/Metallicity
-    columns: 11
-    output_path: Subgrid/RProcess1
-    description: >-
-      [N] array, first r-process count (Metallicity column 11)
-      of each gas element
-    type: ParticleDatasetTranslation
-  RProcess2:
-    input_path: /PartType0/Metallicity
-    columns: 12
-    output_path: Subgrid/RProcess2
-    description: >-
-      [N] array, second r-process count (Metallicity column 12)
-      of each gas element
-    type: ParticleDatasetTranslation
-  RProcess3:
-    input_path: /PartType0/Metallicity
-    columns: 13
-    output_path: Subgrid/RProcess3
-    description: >-
-      [N] array, third r-process count (Metallicity column 13)
-      of each gas element
-    type: ParticleDatasetTranslation
-  RProcess4:
-    input_path: /PartType0/Metallicity
-    columns: 14
-    output_path: Subgrid/RProcess4
-    description: >-
-      [N] array, fourth r-process count (Metallicity column 14)
-      of each gas element
-    type: ParticleDatasetTranslation
