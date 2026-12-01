@@ -1,0 +1,276 @@
+# Translation style piece for required fields from older GIZMO snapshots
+# This is designed for snapshots which lack the newer GIZMO header fields
+# (e.g. GIZMO_version and ComovingIntegrationOn), such as pre-2021 private
+# output and the compactified FIRE data release format.
+# Cannot be used as a standalone style file.
+# Version: v0.1.0
+
+
+# The following fields are in GUSTEAU Spec order (header first, then other
+# required groups)
+
+# Required groups
+Header:
+  # Note that a number of these fields are single element arrays instead of
+  # scalars
+  Bounding_box:
+    input_path: /Header.BoxSize
+    type: AttributeTranslation
+    pipeline:
+      ReorderColumnStep:
+        new_width: 6
+        col_indices: [-1, -1, -1, 0, 0, 0]
+  Time:
+    # Header.Time is the scale factor for cosmological runs and the time (in
+    # code units) otherwise. The actual snapshot time is not recoverable here,
+    # so for cosmological runs we output the negative scale factor as a
+    # placeholder; correct_header_time replaces it with the actual time
+    # computed from the redshift and cosmology (defaulting to Planck 2015 if
+    # incomplete), as required by the current spec.
+    # Older snapshots do not store ComovingIntegrationOn, so we use Omega0 > 0
+    # as a proxy for whether the snapshot is cosmological. A missing Omega0
+    # implies non-cosmological
+    type: AttributeTranslation
+    pipeline:
+      Math2Step:
+        external: /Header.Omega0
+        equation: "((-1)**(y > 0)) * x"
+        fallback: {/Header.Omega0: 0}
+  Run_name:
+    constant: ""  # Base gizmo doesn't store the run name anywhere
+    type: ConstantAttributeTranslation
+  Num_files_per_snapshot:
+    input_path: /Header.NumFilesPerSnapshot
+    type: AttributeTranslation
+  Dimension: {constant: 3, type: ConstantAttributeTranslation}
+  Snapshot_date:
+    attribute: timestamp
+    type: SnapshotAttributeTranslation
+  Redshift:
+    # Redshift is only required for cosmological runs (proxied by the
+    # presence of Omega0); the Header default is 0
+    input_path: /Header.Redshift
+    depends_on: /Header.Omega0
+    constant: 0.0
+    type: ConditionalRequiredAttributeTranslation
+    pipeline:
+      SaveQuantityStep: {name: z}
+  File_index:
+    output_path: /Header.File_index
+    # Generated during translation
+    type: SkipTranslation
+  # Gadget-2 header fields. These mirror the corresponding (more informative)
+  # Cosmology fields, including their Planck 2015 default fallbacks
+  NumPart_ThisFile:
+    type: AttributeTranslation
+    dtype: uint32
+  MassTable:
+    type: AttributeTranslation
+  Flag_Sfr: {dtype: int32, type: AttributeTranslation}
+  Flag_Feedback: {dtype: int32, type: AttributeTranslation}
+  NumPart_Total:
+    type: AttributeTranslation
+    dtype: int32 # match Gadget-2
+  Flag_Cooling: {dtype: int32, type: AttributeTranslation}
+  BoxSize:
+    type: AttributeTranslation
+  Omega0:
+    input_path: /Header.Omega0
+    depends_on: /Header.Omega0
+    constant: 0.3075
+    type: ConditionalRequiredAttributeTranslation
+  OmegaLambda:
+    input_path: /Header.OmegaLambda
+    depends_on: /Header.Omega0
+    constant: 0.6911
+    type: ConditionalRequiredAttributeTranslation
+  HubbleParam:
+    input_path: /Header.HubbleParam
+    depends_on: /Header.Omega0
+    constant: 0.6774
+    type: ConditionalRequiredAttributeTranslation
+  Flag_StellarAge:
+    dtype: int32
+    type: AttributeTranslation
+  Flag_Metals: {dtype: int32, type: AttributeTranslation}
+  NumPart_Total_HW:
+    input_path: /Header.NumPart_Total_HighWord
+    type: AttributeTranslation
+    dtype: int32
+  Flag_Entropy_ICs:
+    # This flag does not appear to be present in the snapshots.
+    dtype: int32
+    constant: 0
+    type: ConstantAttributeTranslation
+
+# All other header fields likely belong in Code or RunInfo
+
+Code:
+  Code: {constant: GIZMO, type: ConstantAttributeTranslation}
+  Code_version:
+    # Older snapshots do not necessarily store the GIZMO version anywhere
+    input_path: /Header.GIZMO_version
+    depends_on: /Header.GIZMO_version
+    constant: ""
+    type: ConditionalRequiredAttributeTranslation
+  VCS: {constant: git, type: ConstantAttributeTranslation}
+  VCS_repository:
+    constant: https://github.com/pfhopkins/gizmo
+    type: ConstantAttributeTranslation
+  # Populate on a sim-by-sim basis
+  Code_hash: {constant: "", type: ConstantAttributeTranslation}
+  HDF5_version:
+    constant: ""
+    type: ConstantAttributeTranslation
+  VCS_id: {constant: "", type: ConstantAttributeTranslation}
+  Git_date: {constant: "", type: ConstantAttributeTranslation}
+  Library_versions:
+    constant: [""]
+    type: ConstantAttributeTranslation
+  Configuration_options:
+    constant: ""
+    type: ConstantAttributeTranslation
+
+Cosmology:
+  Is_cosmological:
+    # Older snapshots do not store ComovingIntegrationOn, so we use
+    # Omega0 > 0 as a proxy
+    input_path: /Header.Omega0
+    depends_on: /Header.Omega0
+    constant: 0
+    type: ConditionalRequiredAttributeTranslation
+    pipeline:
+      MathStep: {equation: "1.0 * (x > 0)"}
+  # The following are only required if Is_cosmological (proxied by the
+  # presence of Omega0). If the snapshot is cosmological but a field is
+  # missing, the translation fails; if it is non-cosmological, the fields
+  # fall back to their spec defaults
+  Omega_matter:
+    input_path: /Header.Omega0
+    depends_on: /Header.Omega0
+    constant: 0.3075
+    type: ConditionalRequiredAttributeTranslation
+  Omega_lambda:
+    input_path: /Header.OmegaLambda
+    depends_on: /Header.Omega0
+    constant: 0.6911
+    type: ConditionalRequiredAttributeTranslation
+  h:
+    input_path: /Header.HubbleParam
+    depends_on: /Header.Omega0
+    constant: 0.6774
+    type: ConditionalRequiredAttributeTranslation
+    pipeline:
+      SaveQuantityStep: {name: h}
+  Redshift:
+    input_path: /Header.Redshift
+    depends_on: /Header.Omega0
+    constant: 0.0
+    type: ConditionalRequiredAttributeTranslation
+    pipeline:
+      SaveQuantityStep: {name: z}
+  Scale_factor:
+    # The fallback constant is a pre-transform Redshift of 0 (the spec
+    # default); the pipeline maps it to a scale factor of 1 for
+    # non-cosmological runs
+    input_path: /Header.Redshift
+    depends_on: /Header.Omega0
+    constant: 0.0
+    type: ConditionalRequiredAttributeTranslation
+    pipeline:
+      MathStep: {equation: "1 / (1 + x)"}
+      SaveQuantityStep: {name: a}
+
+  # Not required and not present in GIZMO snapshots; they fall back to the
+  # Planck 2015 spec defaults. Simulation-specific styles can override these
+  # constants with the actual values if available
+  Omega_baryon:
+    constant: 0.0486
+    type: ConstantAttributeTranslation
+  Omega_radiation:
+    constant: 5.389e-5
+    type: ConstantAttributeTranslation
+
+  # The following are not present in the snapshot
+  # Critical_density:
+  # Critical_density_at_z0:
+  # H:
+  # H0:
+  # Hubble_time:
+  # Lookback_time:
+  # Mean_baryon_density:
+  # Mean_matter_density:
+  # N_eff:
+  # Omega_curvature:
+  # Omega_darkmatter:
+  # T_CMB_0:
+  # T_CMB_0_SI:
+  # Universe_age:
+  # a_begin:
+  # a_end:
+  # Time_begin:
+  # Time_end:
+  # w:
+  # w_0:
+  # w_a:
+
+RunInfo:
+  # These should be set by simulation-specific files
+  Parameters:
+    Flag_DoublePrecision:
+      input_path: "/Header.Flag_DoublePrecision"
+      type: AttributeTranslation
+    Flag_IC_Info:
+      input_path: "/Header.Flag_IC_Info"
+      type: AttributeTranslation
+  ParameterFiles:
+    Parameter_file: {constant: N/A, type: ConstantAttributeTranslation}
+    Parameter_file_path: {constant: "", type: ConstantAttributeTranslation}
+  Session_runtime: {constant: -1, type: ConstantAttributeTranslation}
+  Snapshot_date:
+    attribute: timestamp
+    type: SnapshotAttributeTranslation
+  System:
+    constant: ""
+    type: ConstantAttributeTranslation
+  Total_runtime: {constant: -1, type: ConstantAttributeTranslation}
+
+Units:
+  Unit_current_CGS:
+    input_path: /Header.UnitCurrent_In_CGS # No actual equivalent
+    constant: 1
+    quantity_name: I
+    type: UnitAttributeTranslation
+  Unit_length_CGS:
+    input_path: /Header.UnitLength_In_CGS
+    constant: 3.085678e21  # 1 kpc - default for GIZMO
+    quantity_name: L
+    a_scale: 1
+    h_scale: -1
+    type: UnitAttributeTranslation
+  Unit_mass_CGS:
+    input_path: /Header.UnitMass_In_CGS
+    constant: 1.989e43  # 1e10 Msun - default for GIZMO
+    quantity_name: M
+    h_scale: -1
+    type: UnitAttributeTranslation
+  Unit_temperature_CGS:
+    input_path: /Header.UnitTemperature_In_CGS # No actual equivalent
+    constant: 1
+    quantity_name: T
+    type: UnitAttributeTranslation
+  Unit_time_CGS:
+    input_path: /Header.UnitVelocity_In_CGS
+    constant: 1.0e5  # 1 km/s - default for GIZMO
+    quantity_name: t
+    type: UnitAttributeTranslation
+    pipeline:
+      Math2Step:
+        equation: "y/x"
+        external: "/Header.UnitLength_In_CGS"
+        fallback: {/Header.UnitLength_In_CGS: U_L}
+      SaveQuantityStep: {name: U_t}
+  Gravitational_constant:
+    # Note the typo:
+    input_path: "/Header.Gravitational_Constant_In_Code_Inits"
+    type: AttributeTranslation

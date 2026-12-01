@@ -1,0 +1,210 @@
+# Translation style piece for the standard 11-element (total + 10 species)
+# metallicity array from GIZMO/FIRE snapshots (Flag_Metals = 11; no
+# r-process tracking). This fills in the MassFractions groups created by the
+# hydro and stars pieces
+# Cannot be used as a standalone style file.
+# Version: v0.1.0
+
+# The Metallicity array columns are more conveniently arranged by output
+# field; the MassFractions groups are created by the hydro and stars
+# pieces
+Gas:
+  MassFractions:
+    Total:
+      input_path: /PartType0/Metallicity
+      columns: 0
+      description: >-
+        [N] array, total metal mass fraction (everything not H or He) of each
+        gas element. Is NOT in solar units
+      type: ParticleDatasetTranslation
+    Helium:
+      input_path: /PartType0/Metallicity
+      columns: 1
+      description: "[N] array, helium mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Carbon:
+      input_path: /PartType0/Metallicity
+      columns: 2
+      description: "[N] array, carbon mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Nitrogen:
+      input_path: /PartType0/Metallicity
+      columns: 3
+      description: "[N] array, nitrogen mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Oxygen:
+      input_path: /PartType0/Metallicity
+      columns: 4
+      description: "[N] array, oxygen mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Neon:
+      input_path: /PartType0/Metallicity
+      columns: 5
+      description: "[N] array, neon mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Magnesium:
+      input_path: /PartType0/Metallicity
+      columns: 6
+      description: "[N] array, magnesium mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Silicon:
+      input_path: /PartType0/Metallicity
+      columns: 7
+      description: "[N] array, silicon mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Sulfur:
+      input_path: /PartType0/Metallicity
+      columns: 8
+      description: "[N] array, sulfur mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Calcium:
+      input_path: /PartType0/Metallicity
+      columns: 9
+      description: "[N] array, calcium mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Iron:
+      input_path: /PartType0/Metallicity
+      columns: 10
+      description: "[N] array, iron mass fraction of each gas element"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+
+Stars:
+  MassFractions:
+    Total:
+      input_path: /PartType4/Metallicity
+      columns: 0
+      description: >-
+        [N] array, total metal mass fraction (everything not H or He) of each
+        star particle, inherited from its progenitor gas element at the time
+        of formation. Is NOT in solar units
+      type: ParticleDatasetTranslation
+    Helium:
+      input_path: /PartType4/Metallicity
+      columns: 1
+      description: "[N] array, helium mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Carbon:
+      input_path: /PartType4/Metallicity
+      columns: 2
+      description: "[N] array, carbon mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Nitrogen:
+      input_path: /PartType4/Metallicity
+      columns: 3
+      description: "[N] array, nitrogen mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Oxygen:
+      input_path: /PartType4/Metallicity
+      columns: 4
+      description: "[N] array, oxygen mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Neon:
+      input_path: /PartType4/Metallicity
+      columns: 5
+      description: "[N] array, neon mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Magnesium:
+      input_path: /PartType4/Metallicity
+      columns: 6
+      description: "[N] array, magnesium mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Silicon:
+      input_path: /PartType4/Metallicity
+      columns: 7
+      description: "[N] array, silicon mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Sulfur:
+      input_path: /PartType4/Metallicity
+      columns: 8
+      description: "[N] array, sulfur mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Calcium:
+      input_path: /PartType4/Metallicity
+      columns: 9
+      description: "[N] array, calcium mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
+    Iron:
+      input_path: /PartType4/Metallicity
+      columns: 10
+      description: "[N] array, iron mass fraction of each star particle"
+      type: ParticleDatasetTranslation
+      children:
+        Denominator_species:
+          constant: ["Total"]
+          type: ConstantAttributeTranslation
