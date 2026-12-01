@@ -97,7 +97,7 @@ Code:
     type: AttributeTranslation
   VCS: {constant: git, type: ConstantAttributeTranslation}
   VCS_repository:
-    constant: https://github.com/pfhopkins/gizmo-public
+    constant: https://github.com/pfhopkins/gizmo
     type: ConstantAttributeTranslation
   # Populate on a sim-by-sim basis
   Code_hash: {constant: "", type: ConstantAttributeTranslation}
