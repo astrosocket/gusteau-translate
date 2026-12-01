@@ -9,6 +9,10 @@ PartType1:
   tags:
     - Massive
     - Particles
+  possible_tags:
+    - Potential
+    - Accel
+    - AGS
   has_particles: true
   pipeline:
     LinkStep:
