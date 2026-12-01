@@ -1,0 +1,96 @@
+# Translation style piece for star particles from GIZMO snapshots
+# Cannot be used as a standalone style file.
+# Version: v0.1.0
+
+PartType4:
+  output_path: /Stars
+  type: GroupTranslation
+  has_particles: true
+  description: "Stellar particles formed from gas during the simulation"
+  tags:
+    - Particles
+    - Massive
+    - MassFraction
+  possible_tags:
+    - Potential
+    - Merge-split
+  pipeline:
+    LinkStep:
+      path: /PartType4
+  children:
+    # Attributes
+    Aliases:
+      constant: ["PartType4"]
+      type: ConstantAttributeTranslation
+
+    # Groups
+    MassFractions:
+      description: "Mass fraction-based chemical abundances"
+      tags: []
+      type: CreateGroupTranslation
+
+    # Datasets
+    Coordinates:
+      description: >-
+        [N,3] array where N is the number of star particles (of the given
+        type). Elements [i,0], [i,1], [i,2] give the x, y, z (respectively)
+        coordinate positions of particle "i" in code units
+      units: "U_L"
+      a_scale: 1
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    Velocities:
+      description: >-
+        Spatial velocity. Note that this is stored multiplied by sqrt(a) for
+        cosmological runs
+      units: "U_V"
+      a_scale: 0.5
+      type: ParticleDatasetTranslation
+    Masses:
+      description: >-
+        [N] array of star particle masses (in code units). Note that this
+        decreases over time as the star returns mass to the ISM
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleIDs:
+      description: >-
+        [N] array with the unique integer ID for every star particle.
+        These are the same across snapshots, and can be used to link particles
+        across time. Note that star particles retain the ID of the parent gas
+        particle from which they formed.
+      type: ParticleDatasetTranslation
+      pipeline:
+        # Since star particles retain the ParticleID of their progenitor gas
+        # particle, the IDs double as progenitor IDs
+        LinkStep:
+          path: /Stars/ProgenitorParticleIDs
+    StellarFormationTime:
+      description: >-
+        [N] array, the code "Time" when the star particle formed. For
+        cosmological runs this is the scale factor (a_form = 1/(1+z_form)) at
+        the redshift when the star formed; for non-cosmological runs it is the
+        time (in code units) when the star formed
+      output_path: StellarFormationTimes
+      type: ParticleDatasetTranslation
+    Potential:
+      description: >-
+        Gravitational potential energy.
+      output_path: Potentials
+      units: "(U_V)**2"
+      a_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleChildIDsNumber:
+      output_path: SplitTrees
+      description: >-
+        [N] array with a unique sub-number for each parent ParticleID.
+        This distinguishes the different split particles so you can follow them
+        subsequently in time.
+      type: ParticleDatasetTranslation
+    ParticleIDGenerationNumber:
+      output_path: SplitCounts
+      description: >-
+        [N] array saying which generation the particle comes from (how many
+        generations of splits have occurred from the ICs to produce the given
+        particle, along that particles ancestor history
+      type: ParticleDatasetTranslation
