@@ -37,7 +37,7 @@ Header:
   # Note that a number of these fields are single element arrays instead of
   # scalars
   Code: {constant: FIRE, type: ConstantAttributeTranslation}
-  Source: {constant: fire, type: ConstantAttributeTranslation}
+  Source: {constant: fire-15, type: ConstantAttributeTranslation}
   Source_file: {file_path: fire-15, type: FileContentsTranslation}
   Particle_names:
     # FIRE-2 zoom-in simulations may contain low-resolution dark matter
