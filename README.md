@@ -20,7 +20,7 @@ Supported by the National Science Foundation through [Award 2513426](https://www
 
 <!-- --8<-- [start:requirements] -->
 
-[![Supported Python Versions](https://img.shields.io/pypi/pyversions/gusteau-tramslate)](https://pypi.org/project/gusteau-translate/) is required.
+[![Supported Python Versions](https://img.shields.io/pypi/pyversions/gusteau-translate)](https://pypi.org/project/gusteau-translate/) is required.
 Python versions outside this range may work, but their usage is not supported, and at least some features are >Python 3.13.
 
 ### Python packages
