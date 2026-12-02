@@ -9,9 +9,9 @@ authors = [
 ]
 description="Tool for translating common astrophysical particle snapshots to the  GUSTEAU specification"
 dependencies = [
-    "swiftsimio",
-    "numpy>=2.4, <2.5",
+    "numpy>=2.4, <3",
     "h5py", 
+    "unyt>=3.2.0, <4",
     "tomlkit>=0.15.0,<0.16", 
     "ruamel-yaml>=0.19.1,<0.20",
     "packingcubes>=0.7.1,<0.8",
@@ -117,10 +117,10 @@ preview = ["pixi-build"]
 [tool.pixi.dependencies]
 ipykernel = ">=7.3.0,<8"
 pip = ">=26.1.2,<27"
+unyt = ">=3.2.0,<4"
 
 [tool.pixi.pypi-dependencies]
 gusteau-translate = {path=".", editable=true}
-swiftsimio = ">=12.1.4"
 numpy = ">=2.4.6, <3"
 h5py = ">=3.16.0, <4"
 
