@@ -1,7 +1,8 @@
 # Translation style piece for the full 15-element metallicity array from
 # FIRE-2 snapshots (Flag_Metals = 15): the standard 11 elements plus 4
 # r-process count columns, stored in the Subgrid groups. This fills in the
-# MassFractions and Subgrid groups created by the hydro and stars pieces
+# MassFractions groups created by the hydro and stars pieces, and creates
+# the Subgrid groups itself
 # Version: v0.1.0
 
 # The Subgrid groups only contain fields in the 15-element array
@@ -22,8 +23,8 @@ PartType4:
       tags: []
       type: CreateGroupTranslation
 # The Metallicity array columns are more conveniently arranged by output
-# field; the MassFractions and Subgrid groups are created by the hydro
-# and stars pieces (the Subgrid groups above)
+# field; the MassFractions groups are created by the hydro and stars
+# pieces, and the Subgrid groups by the PartType0/PartType4 entries above
 Gas:
   MassFractions:
     Total:
