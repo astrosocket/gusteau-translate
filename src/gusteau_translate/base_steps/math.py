@@ -78,7 +78,12 @@ def _load_external_field(
     external_ds = infile[external_path]
     shape = (1 if skip_data else external_ds.shape[0], *external_ds.shape[1:])
     if len(shape) > 1:
-        sampled_shape1 = np.arange(shape[1])[external_columns]
+        sampled_shape1 = np.arange(shape[1])
+        sampled_shape1 = (
+            sampled_shape1
+            if external_columns is None
+            else sampled_shape1[external_columns]
+        )
         if sampled_shape1.ndim and sampled_shape1.shape[0] > 1:
             shape = (shape[0], sampled_shape1.shape[0], *shape[2:])
         else:

@@ -160,7 +160,7 @@ class visit_obj:
     def attrs(self) -> h5py.AttributeManager:
         match self.type:
             case h5type.DATASET | h5type.GROUP:
-                return self.attrs
+                return self.obj.attrs
             case _:
                 return NotImplemented
 

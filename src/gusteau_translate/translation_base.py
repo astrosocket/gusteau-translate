@@ -255,7 +255,9 @@ def normalize_output_path(output_path: str) -> str:
         output_path_parts = output_path.split(".")
         output_path = "_".join(output_path_parts[:-1]) + "." + output_path_parts[-1]
     output_path = re.sub(pattern=r"__+", repl="_", string=output_path)
-    return output_path[:-1] if output_path[-1] == "_" else output_path
+    return (
+        output_path[:-1] if len(output_path) and output_path[-1] == "_" else output_path
+    )
 
 
 def translation_error_handler(
@@ -308,6 +310,10 @@ def add_field_to_dict(
                 # we've specified the entire path except this name
                 prefer_input = bool(i)
                 break
+            if i == 0:
+                in_len = length
+            else:
+                out_len = length
         # if we still haven't decided, use longer specification
         prefer_input = in_len > out_len if prefer_input is None else prefer_input
 

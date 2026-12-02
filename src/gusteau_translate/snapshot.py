@@ -157,6 +157,8 @@ def _create_field_metadata(outfile: h5py.File):
         }
 
     outfile.visititems(visit_item)
+    # we visit everything a second time because visititems doesn't tell us if
+    # the object is a soft link
     outfile.visititems_links(visit_item)
 
     outfile.attrs.create("Metadata", json.dumps(metadata, separators=(",", ":")))

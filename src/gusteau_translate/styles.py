@@ -230,7 +230,7 @@ def parse_modular_style_file(
     visited = {str(style_file)}
 
     while to_visit:
-        sf = Path(to_visit.popleft())
+        sf = to_visit.popleft()
         if sf in visited:
             continue
         visited.add(str(sf))

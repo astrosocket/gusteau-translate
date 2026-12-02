@@ -60,7 +60,7 @@ def _create_virtual_dataset(
             subdatasets.append(_SubDataset(filename, shape))
             dtype = subfile[dataset_path].dtype
     total_length = sum(s.shape[0] for s in subdatasets)
-    shape = (total_length, *subdatasets[0].shape[1:])
+    shape = (0,) if not len(subdatasets) else (total_length, *subdatasets[0].shape[1:])
     LOGGER.debug(
         f"Creating virtual layout for {dataset_path} with {dtype=} and {shape=}"
     )
@@ -170,7 +170,7 @@ class CellStructure:
     @property
     def num_cells(self) -> PositiveInt:
         """Total number of cells"""
-        return self.counts.shape[0] if self.counts else 1
+        return self.counts.shape[0] if self.counts.size > 0 else 1
 
     def __iter__(self) -> Iterator[Cell]:
         for count, file, index, max_pos, min_pos, offset in zip(
@@ -245,7 +245,7 @@ def _get_presorted_indices(particle_group: str, infile: h5py.File) -> np.ndarray
     files = infile[f"/Cells/Files/{particle_group}"]
     offsets = infile[f"/Cells/OffsetsInFile/{particle_group}"]
 
-    num_files = max(1, max(files))
+    num_files = max(files) + 1
 
     # We already have the cell indices in
     # infile["/Cells/OffsetsInFile/{particle_group}"], but they're only useable

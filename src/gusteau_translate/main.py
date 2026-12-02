@@ -92,13 +92,13 @@ def _add_packingcubes_subarguments(parser: argparse.ArgumentParser):
         """,
         type=int,
         default=PackingCubesOptions.side_length,
-        choices=range(3, 32),
+        choices=range(3, 33),
         metavar="N",
     )
     pc_args.add_argument(
         "--pc-particle-types",
         help="""
-        Particle types to run packingcubes on as a comma-separated string. 
+        Output particle types to run packingcubes on as a comma-separated string. 
         Remaining types will not be run through packingcubes, but will be split
         according to the top-level grid if multi-file output is selected.
         """,
@@ -376,7 +376,7 @@ def translate(snapshot: Snapshot, args: argparse.Namespace) -> bool:
         If an error occured during the translation process
 
     """
-    if not hasattr(args, "output"):
+    if not hasattr(args, "output") or args.output is None:
         sys.exit("the following arguments are required: output-snapshot")
 
     if args.num_partfiles > 1 and not args.packingcubes:
