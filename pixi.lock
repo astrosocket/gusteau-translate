@@ -3310,6 +3310,7 @@ packages:
   - pydantic>=2.13.4,<3
   - ruamel-yaml>=0.19.1,<0.20
   - tomlkit>=0.15.0,<0.16
+  - unyt>=3.2.0,<4
   requires_python: '>=3.13'
 - pypi: https://files.pythonhosted.org/packages/07/f8/41db9de19d7987d6b04715a02b3b40aea467000275d9d758ffaa31af7d50/pydantic_core-2.46.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
   name: pydantic-core

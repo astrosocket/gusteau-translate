@@ -89,7 +89,11 @@ def _load_external_field(
         else:
             shape = (shape[0], *shape[2:])
     external = np.empty(shape, dtype=external_ds.dtype)
-    slice_ = np.s_[: shape[0], external_columns, ...]
+    slice_ = (
+        np.s_[: shape[0], ...]
+        if external_columns is None
+        else np.s_[: shape[0], external_columns, ...]
+    )
     external_ds.read_direct(external, source_sel=slice_)
     return external
 

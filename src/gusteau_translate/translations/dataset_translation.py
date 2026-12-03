@@ -170,6 +170,7 @@ def _add_options_to_proplist(  # noqa: C901
                         raise ValueError(
                             f"compression_opts for unknown filter {comp}"
                             " must be a tuple of UINTs"
+                            "\nSet this in explicitly in the style file."
                         )
                     comp = FilterInfo(
                         filter_code=comp,

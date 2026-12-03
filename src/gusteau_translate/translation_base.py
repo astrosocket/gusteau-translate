@@ -308,7 +308,7 @@ def add_field_to_dict(
                 length += 1
             if length + 1 == len(path):
                 # we've specified the entire path except this name
-                prefer_input = bool(i)
+                prefer_input = i == 0
                 break
             if i == 0:
                 in_len = length
@@ -649,7 +649,13 @@ class Translation:
     ) -> list[str]:
         # Note that we only include fields in out2in because we don't care about
         # fields that don't have an output
-        return self.apply_translation(self.out2in.values(), context, error_handler)
+        # Futher, we only pass through the list once, even though translations can
+        # create other translations. If a translation has not been used until this
+        # point, it should not be creating other translations that will be used;
+        # such would be an abuse of the API
+        return self.apply_translation(
+            list(self.out2in.values()), context, error_handler
+        )
 
     def _log_failed_translations(
         self, *, raise_error: bool = False, exc_class=None
