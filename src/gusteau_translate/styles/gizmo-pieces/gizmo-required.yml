@@ -3,6 +3,7 @@
 # Important: this is designed assuming a gizmo version > 2021! (Basically, we
 # assume the GIZMO_version header field is present)
 # For older versions, try gizmo-required_old or gadget_old
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 

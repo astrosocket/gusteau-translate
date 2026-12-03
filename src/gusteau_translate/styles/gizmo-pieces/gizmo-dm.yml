@@ -1,5 +1,6 @@
 # Translation style piece for the standard CDM from GIZMO snapshots
 # This assumes the CDM is stored as the traditional PartType1
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 PartType1:
