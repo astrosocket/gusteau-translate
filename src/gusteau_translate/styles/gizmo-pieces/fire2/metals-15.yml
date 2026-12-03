@@ -3,6 +3,7 @@
 # r-process count columns, stored in the Subgrid groups. This fills in the
 # MassFractions groups created by the hydro and stars pieces, and creates
 # the Subgrid groups itself
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 # The Subgrid groups only contain fields in the 15-element array

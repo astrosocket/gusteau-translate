@@ -4,6 +4,7 @@
 # Older GIZMO versions used a different (BH_*) naming scheme for their black
 # holes; if your snapshots use those names, a dependent style will need to
 # redefine these fields.
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 PartType5:

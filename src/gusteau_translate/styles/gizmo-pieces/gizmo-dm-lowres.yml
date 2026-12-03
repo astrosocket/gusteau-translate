@@ -1,6 +1,7 @@
 # Translation style piece for the low-resolution dark matter from GIZMO
 # zoom-in snapshots (e.g. from the FIRE project). This assumes the low
 # resolution dark matter is stored as the traditional PartType2
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 PartType2:

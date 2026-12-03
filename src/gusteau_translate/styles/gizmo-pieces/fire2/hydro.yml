@@ -2,6 +2,7 @@
 # This assumes cooling and star formation are enabled (i.e. the standard
 # FIRE-style gas physics fields are present). Fields which are only present
 # with additional physics modules are handled by dependent styles.
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 PartType0:

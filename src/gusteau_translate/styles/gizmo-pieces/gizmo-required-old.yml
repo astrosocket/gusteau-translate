@@ -2,6 +2,7 @@
 # This is designed for snapshots which lack the newer GIZMO header fields
 # (e.g. GIZMO_version and ComovingIntegrationOn), such as pre-2021 private
 # output and the compactified FIRE data release format.
+# Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 
