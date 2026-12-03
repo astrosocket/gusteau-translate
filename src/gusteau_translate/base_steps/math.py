@@ -77,6 +77,10 @@ def _load_external_field(
         )
     external_ds = infile[external_path]
     shape = (1 if skip_data else external_ds.shape[0], *external_ds.shape[1:])
+    if len(shape) == 1 and external_columns is not None:
+        raise TranslationError(
+            f"external_columns cannot be applied to 1D dataset {external_path}"
+        )
     if len(shape) > 1:
         sampled_shape1 = np.arange(shape[1])
         sampled_shape1 = (
@@ -122,8 +126,10 @@ class Math2Step(MathStep):
         `y_i` terms in the expression, e.g. `x**2 * y * y1`
     external_columns: NDArray | list[NDArray | None], optional
         The column(s) to extract.
-        For 2D arrays, this is equivalent to `y=external[:, external_columns]`.
-        For 1D arrays, this is equivalent to `y=external[external_columns]`.
+        For 2D attributes and datasets, this is equivalent to
+        `y=external[:, external_columns]`.
+        For 1D attributes, this is equivalent to `y=external[external_columns]`.
+        Warning: 1D *datasets* are not valid options for external_columns
 
         If multiple external variables are present, this parameter is evaluated
         in one of two ways. If given as a single NDArray, it is equivalent to
@@ -156,14 +162,14 @@ class Math2Step(MathStep):
     ):
         self._external = [external] if isinstance(external, str) else external
 
-        if external_columns:
+        if external_columns is not None:
             self._columns = (
                 external_columns
                 if isinstance(external_columns, list)
                 else [external_columns]
             )
             self._columns = [
-                np.array(ec).squeeze() if ec else ec for ec in self._columns
+                np.array(ec).squeeze() if ec is not None else ec for ec in self._columns
             ]
         else:
             self._columns = [None] * len(self._external)
