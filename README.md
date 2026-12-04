@@ -34,6 +34,9 @@ Python versions outside this range may work, but their usage is not supported, a
 - `natsort` - required for correctly handling multipart files
 - `packingcubes` - required for sorting the data and generating the packingcubes structure.
   Note that `packingcubes` is lazily imported in python 3.15+, so while it is not yet an optional package, it may be in the future.
+- `astropy` & `scipy` - required for correcting /Header.Time values that contain scale-factors instead of the actual time
+  `scipy` is required by `astropy` for this, we do not use it directly.
+  (It's part of the "recommended" dependencies, but since we don't need any of the others, we'll just require `scipy` directly).
 
 <!-- --8<-- [end:requirements] -->
 
