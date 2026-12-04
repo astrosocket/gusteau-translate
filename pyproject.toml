@@ -17,6 +17,7 @@ dependencies = [
     "packingcubes>=0.7.1,<0.8",
     "pydantic>=2.13.4,<3",
     "natsort>=8.4.0,<9",
+    "astropy>=8.0.3,<9",
 ]
 name = "gusteau-translate"
 requires-python = ">= 3.13"

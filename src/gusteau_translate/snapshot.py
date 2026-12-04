@@ -400,6 +400,65 @@ def _check_autoboxing(context: TranslationContext):
     context.quantities["autobox"] = box
 
 
+def correct_header_time(context: TranslationContext):
+    """
+    Correct negative header times
+
+    If /Header.Time is negative, create an astropy.cosmology object from the
+    /Cosmology fields and compute the actual time in physical units. Then
+    convert to internal units via the /Units.Unit_time_CGS.
+    If necessary cosmology fields are missing, assume Planck2015 values.
+
+    If /Header.Time is positive, assume it is already correct
+    """
+    outfile = context.outfile
+    header = cast(h5py.AttributeManager, outfile["/Header"].attrs)
+    cosmology = cast(h5py.AttributeManager, outfile["/Cosmology"].attrs)
+    units = cast(h5py.AttributeManager, outfile["/Units"].attrs)
+    time_phys = float(header["Time"])
+
+    if time_phys > 0:
+        LOGGER.debug(
+            f"Time {time_phys} is already positive."
+            " Assuming actual time in internal units"
+        )
+        return
+
+    from astropy.cosmology import Planck15, w0waCDM
+    from unyt import unyt_quantity
+
+    # Defaults are from Planck2015 cosmology
+    H0 = cosmology.get("H0", Planck15.H0)
+    Om0 = cosmology.get("Omega_matter", Planck15.Om0)
+    Ode0 = cosmology.get("Omega_lambda", Planck15.Ode0)
+    w0 = cosmology.get("w_0", Planck15.w0)
+    wa = cosmology.get("w_a", Planck15.wa)
+    Tcmb0 = cosmology.get("T_CMB_0_SI", Planck15.Tcmb0)
+    Neff = cosmology.get("N_eff", Planck15.Neff)
+    m_nu = cosmology.get("m_nu", Planck15.m_nu)
+    Ob0 = cosmology.get("Omega_baryon", Planck15.Ob0)
+
+    cosmo = w0waCDM(
+        H0=H0,
+        Om0=Om0,
+        Ode0=Ode0,
+        w0=w0,
+        wa=wa,
+        Tcmb0=Tcmb0,
+        Neff=Neff,
+        m_nu=m_nu,
+        Ob0=Ob0,
+    )
+
+    z = header["Redshift"]
+    time_phys = unyt_quantity(
+        cosmo.age(z), "Gyr", registry=context.quantities["registry"]
+    )
+    time = time_phys.to("s").v / units["Unit_time_PhysCGS"]
+    LOGGER.debug(f"Updating /Header.Time to {time}={time_phys}")
+    header["Time"] = time
+
+
 def _fix_header_numbers(outfile: h5py.File, options: TranslationOptions):
     """Update the NumPart fields and Num_files_per_snapshot"""
     header = outfile["/Header"].attrs
@@ -561,6 +620,10 @@ class Snapshot:
                 # Now that we have the required group Units, we can make the registry
                 create_unit_registry(context)
                 set_cosmo_quantities(context)
+
+                # With the header, cosmology, and units groups, and the registry
+                # we can update the /Header.Time if necessary
+                correct_header_time(context)
             except KeyError as KE:
                 translation._log_failed_translations()
                 msg = (

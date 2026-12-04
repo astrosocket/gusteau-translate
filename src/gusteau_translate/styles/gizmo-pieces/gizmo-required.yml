@@ -4,7 +4,7 @@
 # assume the GIZMO_version header field is present)
 # For older versions, try gizmo-required_old or gadget_old
 # Cannot be used as a standalone style file.
-# Version: v0.1.0
+# Version: v0.2.0
 
 
 # The following fields are in GUSTEAU Spec order (header first, then other
@@ -29,7 +29,9 @@ Header:
     pipeline:
       Math2Step:
         external: /Header.ComovingIntegrationOn
-        equation: "(-1**(y)) * x"
+        # Use Time directly if not cosmological, otherwise -1
+        # so that correct_header_time will fix it
+        equation: "x * (1 - y) - y"
   Run_name:
     constant: ""  # Base gizmo doesn't store the run name anywhere
     type: ConstantAttributeTranslation
@@ -65,12 +67,12 @@ Header:
   Omega0:
     input_path: /Header.Omega_Matter
     depends_on: /Header.ComovingIntegrationOn
-    constant: -1
+    constant: 0.3075
     type: ConditionalRequiredAttributeTranslation
   OmegaLambda:
     input_path: /Header.Omega_Lambda
     depends_on: /Header.ComovingIntegrationOn
-    constant: -1
+    constant: 0.6911
     type: ConditionalRequiredAttributeTranslation
   HubbleParam:
     type: AttributeTranslation
