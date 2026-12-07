@@ -1,6 +1,5 @@
 # Translation style for the IllustrisTNG project snapshots
-# This should work for both the CAMELs snapshots and the regular snapshots,
-# assuming they are combined into a single file using virtual datasets.
+# This should work for both the CAMELs snapshots and the regular snapshots.
 # Version: v0.2.0
 
 # Options are specified in the GUSTEAU group

@@ -5,6 +5,8 @@ icon: lucide/notepad-text
 
 # Styles
 
+## Built-ins
+
 The list of available built-in styles is:
 
 ```python exec="true"
@@ -35,6 +37,8 @@ while to_visit:
             break
     print()
 ```
+
+## Style-parsing
 
 Styles are parsed with the following functions:
 
