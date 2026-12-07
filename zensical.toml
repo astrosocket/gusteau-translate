@@ -61,6 +61,7 @@ nav = [
         "Users-Guide/Reference/styles.md"
       ]
       },
+      "Users-Guide/process.md",
   ],
   },
   "Citations.md",
