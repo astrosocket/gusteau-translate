@@ -67,6 +67,16 @@ class LinkStep(TranslationStep):
         outfile = context.outfile
         for path in self.path:
             outfile[path] = h5py.SoftLink(field.output_path)
+            if (
+                context.options.num_partfiles > 1
+                and field.output_path != "/Header.File_index"
+            ):
+                # only do this if we actually have more than one output file and this
+                # isn't the file index
+                # We skip the file index because it's already been written out
+                for partfile_path in context.partfile_paths:
+                    with h5py.File(partfile_path, "a") as partfile:
+                        partfile[path] = h5py.SoftLink(field.output_path)
         next_step(context)
 
 
