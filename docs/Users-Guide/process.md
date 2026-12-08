@@ -11,9 +11,9 @@ flowchart LR
     start@{shape: start} --> parse["Parse Arguments"]
     parse --> fork@{shape: fork}
     fork ==> translate["Translate Snapshot"]
-    fork -. "`--vo`" .-> validate["Validate Snapshot"]
+    fork -. "&nbsp;--vo&nbsp;" .-> validate["Validate Snapshot"]
     translate ==> validate
-    translate -. "`--to`" .-> join@{shape: join}
+    translate -. "&nbsp;--to&nbsp;" .-> join@{shape: join}
     validate ==> join
     join --> stop@{shape: stop}
 ```
@@ -159,7 +159,7 @@ flowchart LR
     addl@{shape: processes, label: "Additional steps"}
     gen_start@{shape: start} --> gen_fork@{shape: fork}
     gen_fork --> MathStep:::optional & ParseUnitsStep:::optional & PackCubesStep:::optional & SortDatasetStep:::optional --> gen_join@{shape: join}
-    gen_fork -- "...etc..." ------> gen_join 
+    gen_fork -- "&nbsp;...etc...&nbsp;" ------> gen_join 
     gen_join --> addl:::optional 
     addl -- "&nbsp;...&nbsp;" --> gen_stop@{shape: stop}
     gen_stop@{shape: stop}
