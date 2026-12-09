@@ -280,7 +280,9 @@ def parse_arguments(argv=None) -> argparse.Namespace:
         will produce 4 files: output-snapshot.hdf5, and output-snapshot_0.hdf5,
         output-snapshot_1.hdf5, and output-snapshot_2.hdf5. output-snapshot.hdf5
         will contain virtual datasets comprised of the partial datasets in each
-        of the partfiles. NOTE: requires the --packingcubes option
+        of the partfiles. A value of 1 is the same as no partfiles. Must be a
+        positive integer.
+        NOTE: requires the --packingcubes option
         """,
         type=int,
         default=1,
