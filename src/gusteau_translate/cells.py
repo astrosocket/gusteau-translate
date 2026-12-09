@@ -521,6 +521,78 @@ def generate_cells(infile: h5py.File, options: TranslationOptions) -> CellsMetad
     )
 
 
+def _fix_dimensionality(D: int, cells: CellsMetadata, box: np.ndarray) -> np.ndarray:
+    """Remove extra box and cell dimensions if needed
+
+    Parameters
+    ----------
+    D: 1, 2, or 3
+        The dimensionality of the simulation
+
+    cells: CellsMetadata
+        The cell metadata
+
+    box: [x, ..., dx, ...]
+        The The 2*D-length array describing the D-dimensional box
+
+    """
+    if len(box) > 2 * D:
+        # Update box in case Bounding_box is 3D but dimension is <3
+        D_box = len(box) // 2
+        if len(box) / 2 != D_box:
+            raise ValueError(f"Don't understand dimension {len(box) / 2}!")
+        box = np.hstack((box[:D], box[D_box : D_box + D]))
+    if D < 3 and cells.needs_updating != REPLACEMENT_TYPE.NONE:
+        # Trim extra dimensions if needed
+        cells.Grid_box = np.hstack((cells.Grid_box[:D], cells.Grid_box[3 : 3 + D]))
+        cells.BoundingBoxes = np.hstack(
+            (cells.BoundingBoxes[:, :D], cells.BoundingBoxes[:, 3 : 3 + D])
+        )
+        cells.Centres = np.hstack((cells.Centres[:, :D], cells.Centres[:, 3 : 3 + D]))
+        cells.dimension = np.hstack((cells.dimension[:D], cells.dimension[3 : 3 + D]))
+        cells.size = np.hstack((cells.size[:D], cells.size[3 : 3 + D]))
+    return box
+
+
+def _scale_cell_boxes(
+    cells: CellsMetadata,
+    D: int,
+    box: np.ndarray,
+    end_box_index: int,
+    *,
+    beg_box_index: int = 0,
+):
+    """Helper function to scale cell boxes by box
+
+    Parameters
+    ----------
+    cells: CellsMetadata
+        The cell metadata
+
+    D: 1, 2, or 3
+        The dimension of the box. Only 1, 2, and 3 dimensions are supported.
+
+    box: [x, ..., dx, ...]
+        The 2*D-length array describing the D-dimensional box to scale by
+
+    beg_box_index: int
+        The index of the first box to scale. Default 0.
+
+    end_box_index: int
+        The index of the last cell to scale.
+
+    """
+    # compute new x-type coordinates
+    cells.BoundingBoxes[beg_box_index:end_box_index, :D] = (
+        cells.BoundingBoxes[beg_box_index:end_box_index, :D] * box[D:] + box[:D]
+    )
+    # compute new dx-type coordinates
+    cells.BoundingBoxes[beg_box_index:end_box_index, D:] *= box[D:]
+    cells.Centres[beg_box_index:end_box_index, :D] = (
+        cells.Centres[beg_box_index:end_box_index, :D] * box[D:] + box[:D]
+    )
+
+
 def update_cells(
     cells: CellsMetadata, outfile: h5py.File, other_box: np.ndarray | None = None
 ):
@@ -543,43 +615,31 @@ def update_cells(
     else:
         box = header["Bounding_box"]
     D = header["Dimension"]
-    if len(box) > 2 * D:
-        # Update box in case Bounding_box is 3D but dimension is <3
-        D_box = len(box) // 2
-        if len(box) / 2 != D_box:
-            raise ValueError(f"Don't understand dimension {len(box) / 2}!")
-        box = np.hstack((box[:D], box[D_box : D_box + D]))
-    if D < 3 and cells.needs_updating != REPLACEMENT_TYPE.NONE:
-        # Trim extra dimensions if needed
-        cells.Grid_box = np.hstack((cells.Grid_box[:D], cells.Grid_box[3 : 3 + D]))
-        cells.BoundingBoxes = np.hstack(
-            (cells.BoundingBoxes[:, :D], cells.BoundingBoxes[:, 3 : 3 + D])
-        )
-        cells.Centres = np.hstack((cells.Centres[:, :D], cells.Centres[:, 3 : 3 + D]))
-        cells.dimension = np.hstack((cells.dimension[:D], cells.dimension[3 : 3 + D]))
-        cells.size = np.hstack((cells.size[:D], cells.size[3 : 3 + D]))
+    box = _fix_dimensionality(D, cells, box)
+
     match cells.needs_updating:
         case REPLACEMENT_TYPE.NONE:
             # Nothing to do
             return
-        case (
-            REPLACEMENT_TYPE.SCALING
-            | REPLACEMENT_TYPE.AUTOSCALE
-            | REPLACEMENT_TYPE.OVERFLOW_AUTOSCALE
-        ):
-            # Rescale unit grid by bounding box
-            # skip the overflow box if it's already been set
-            lbi = (
-                cells.Number_of_grid_cells
-                if cells.needs_updating == REPLACEMENT_TYPE.OVERFLOW_AUTOSCALE
-                else cells.nr_cells
-            )
+        case REPLACEMENT_TYPE.SCALING:
+            # Rescale unit grid and overflow by bounding box
             cells.Grid_box = box
-            cells.BoundingBoxes[:lbi, :D] = (
-                cells.BoundingBoxes[:lbi, :D] * box[D:] + box[:D]
+            _scale_cell_boxes(cells, D, box, cells.nr_cells)
+            cells.size *= box[D:]
+        case REPLACEMENT_TYPE.AUTOSCALE:
+            # Rescale unit grid by box
+            # scale the overflow box by the header bounding box
+            cells.Grid_box = box
+            _scale_cell_boxes(cells, D, box, cells.Number_of_grid_cells)
+            cells.size *= box[D:]
+            _scale_cell_boxes(
+                cells, D, header["Bounding_box"], beg_box_index=-2, end_box_index=-1
             )
-            cells.BoundingBoxes[:lbi, D:] *= box[D:]
-            cells.Centres[:lbi, :D] = cells.Centres[:lbi, :D] * box[D:] + box[:D]
+        case REPLACEMENT_TYPE.OVERFLOW_AUTOSCALE:
+            # Rescale unit grid by bounding box
+            # skip the overflow box
+            cells.Grid_box = box
+            _scale_cell_boxes(cells, D, box, cells.Number_of_grid_cells)
             cells.size *= box[D:]
         case REPLACEMENT_TYPE.OVERFLOW:
             # Fix overflow cell using bounding box
