@@ -546,7 +546,7 @@ def update_cells(
     if len(box) > 2 * D:
         # Update box in case Bounding_box is 3D but dimension is <3
         D_box = len(box) // 2
-        if len(box) / 2 != len(box) / 2:
+        if len(box) / 2 != D_box:
             raise ValueError(f"Don't understand dimension {len(box) / 2}!")
         box = np.hstack((box[:D], box[D_box : D_box + D]))
     if D < 3 and cells.needs_updating != REPLACEMENT_TYPE.NONE:
