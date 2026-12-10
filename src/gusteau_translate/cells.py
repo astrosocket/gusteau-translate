@@ -558,7 +558,7 @@ def _scale_cell_boxes(
     cells: CellsMetadata,
     D: int,
     box: np.ndarray,
-    end_box_index: int,
+    end_box_index: int | None,
     *,
     beg_box_index: int = 0,
 ):
@@ -633,7 +633,7 @@ def update_cells(
             _scale_cell_boxes(cells, D, box, cells.Number_of_grid_cells)
             cells.size *= box[D:]
             _scale_cell_boxes(
-                cells, D, header["Bounding_box"], beg_box_index=-2, end_box_index=-1
+                cells, D, header["Bounding_box"], beg_box_index=-1, end_box_index=None
             )
         case REPLACEMENT_TYPE.OVERFLOW_AUTOSCALE:
             # Rescale unit grid by bounding box
