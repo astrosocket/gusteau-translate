@@ -21,6 +21,7 @@ LOGGER = logging.getLogger(LOGGER_NAME)
 class _SubDataset:
     filename: Path
     shape: tuple[int, ...]
+    slice_: slice | None = None
 
 
 def _create_virtual_dataset(
@@ -690,6 +691,57 @@ def write_cells(cells_meta: CellsMetadata, outfile: h5py.File, mask: np.ndarray)
     off_grp.attrs["Description"] = (
         "Index to the start of the cell in the file it's stored in"
     )
+
+
+def _create_virtual_dataset_from_cells(
+    virtual: h5py.File,
+    dataset_path: str,
+    file_list: list[Path],
+    shape: tuple[int, ...],
+    dtype: np.dtype,
+    cells: CellStructure,
+):
+    """Create a virtual dataset from the cells in each file
+
+    Parameters
+    ----------
+    virtual: h5py.File
+        The file that will contain the virtual dataset
+    dataset_path: Path
+        The path to the dataset in each file.
+        Must be identical for all files in the list.
+    file_list: list[Path]
+        List of paths to the hdf5 files that contain the subdatasets to be combined.
+    cells: CellStructure
+        The cell structure of the files
+    """
+    file_list = [filename.resolve() for filename in file_list]
+    subdatasets = []
+    for cell in cells:
+        if cell.count == 0:
+            # Need to skip empty cells, HDF5 doesn't handle empty virtual datasets
+            continue
+        filename = file_list[cell.file]
+        slice_ = np.s_[cell.offset : (cell.offset + cell.count)]
+        with h5py.File(filename) as file:
+            ds_shape = file[dataset_path].shape
+        subdatasets.append(_SubDataset(filename, ds_shape, slice_))
+    LOGGER.debug(
+        f"Creating virtual layout for {dataset_path} with {dtype=} and {shape=}"
+    )
+    layout = h5py.VirtualLayout(
+        shape,
+        dtype,
+    )
+    offset = 0
+    for subds in subdatasets:
+        vsource = h5py.VirtualSource(subds.filename, dataset_path, shape=subds.shape)[
+            subds.slice_, ...
+        ]
+        layout[offset : offset + vsource.shape[0], ...] = vsource
+        offset += vsource.shape[0]
+    LOGGER.info(f"Creating virtual dataset {dataset_path}")
+    virtual.create_virtual_dataset(dataset_path, layout, fillvalue=-57)
 
 
 def pad_number(index: int, total: int) -> str:

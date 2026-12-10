@@ -16,7 +16,7 @@ from unyt.array import unyt_quantity
 from unyt.unit_registry import UnitRegistry
 
 from ..base_steps.base import LoadStep, SaveStep
-from ..cells import CellsMetadata, CellStructure, _create_virtual_dataset
+from ..cells import CellsMetadata, CellStructure, _create_virtual_dataset_from_cells
 from ..config import LOGGER_NAME, FilterInfo, compression_type
 from ..pipeline import NextStep
 from ..translation_base import (
@@ -702,7 +702,14 @@ def _save_dataset_with_cells(field: DatasetTranslation, context: TranslationCont
         ) as partfile:
             _save_dataset_part(field, partfile, sub_data=sub_data)
 
-    _create_virtual_dataset(context.outfile, field.output_path, context.partfile_paths)
+    _create_virtual_dataset_from_cells(
+        context.outfile,
+        field.output_path,
+        context.partfile_paths,
+        field.value.shape,
+        field.value.dtype,
+        structure,
+    )
 
 
 @dataclass
