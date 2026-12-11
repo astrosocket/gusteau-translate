@@ -1,8 +1,8 @@
-# Translation style piece for most required fields from GIZMO snapshots
+# Translation style piece for most required fields from GIZMO snapshots.
 # This will be based on the public version of gizmo and the gizmo documentation.
-# Important: this is designed assuming a gizmo version > 2021! (Basically, we
-# assume the GIZMO_version header field is present)
-# For older versions, try gizmo-required_old or gadget_old
+# Important: this is designed assuming a gizmo version > 2021!
+# (Basically, we assume the GIZMO_version header field is present)
+# For older versions, try gizmo-required_old or gadget_old.
 # Cannot be used as a standalone style file.
 # Version: v0.2.0
 

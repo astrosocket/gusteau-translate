@@ -1,5 +1,5 @@
-# Translation style piece for the basic SIDM from GIZMO snapshots
-# This assumes the SIDM is stored as the traditional PartType1
+# Translation style piece for the basic SIDM from GIZMO snapshots.
+# This assumes the SIDM is stored as the traditional PartType1.
 # Cannot be used as a standalone style file.
 # Version: v0.1.0
 
