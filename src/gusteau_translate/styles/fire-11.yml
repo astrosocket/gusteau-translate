@@ -1,9 +1,11 @@
 # Translation style for FIRE-2 snapshots with the basic 11-element
-# metallicity array (Flag_Metals = 11; total + 10 species, no r-process
-# tracking). Otherwise identical to fire-15.yml
-# This is based on the FIRE-2 data release format (Wetzel et al. 2023,
-# ApJS 265:44) and the FIRE-2 physics paper (Hopkins et al. 2018, MNRAS 480,
-# 800), modified from the gizmo base style for the FIRE collaboration.
+# metallicity array. This is based on the FIRE-2 data release format
+# (Wetzel et al. 2023, ApJS 265:44) and the FIRE-2 physics paper
+# (Hopkins et al. 2018, MNRAS 480, 800), modified from the gizmo base
+# style for the FIRE collaboration.
+#
+# If you do not know which metallicity array your snapshot has, try the
+# fire-15 style first so that extra elements are not missed.
 # Version: v0.1.0
 
 # Options are specified in the GUSTEAU group

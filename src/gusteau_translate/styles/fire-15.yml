@@ -1,11 +1,12 @@
 # Translation style for FIRE-2 snapshots with the full 15-element
-# metallicity array (Flag_Metals = 15; total + 10 species + 4 r-process
-# count columns). This is fire-11 plus the r-process tracking from
-# metals-15; the shared content lives in fire-11.yml, so edit that file to
+# metallicity array. This is fire-11 plus the r-process tracking from
+# metals-15.
+# Version: v0.1.0
+
+# The shared content lives in fire-11.yml, so edit that file to
 # change both styles. The dependency only works in this direction: fire-11
 # cannot depend on fire-15, since the style merge can add fields but not
 # remove metals-15's Subgrid/RProcess entries
-# Version: v0.1.0
 
 # Options are specified in the GUSTEAU group
 # This section should **not** be read as part of the specification
