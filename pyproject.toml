@@ -46,6 +46,8 @@ issues = "https://github.com/astrosocket/gusteau_translate/issues/new"
 alchemize = "gusteau_translate.main:cli"
 gusteau-alchemize = "gusteau_translate.main:cli"
 gusteau-translate = "gusteau_translate.main:cli"
+alchemize-ls = "gusteau_translate.cli.gls:cli"
+alchemize-recipes = "gusteau_translate.cli.list_styles:cli"
 
 [tool.hatch.version]
 source = "vcs"
