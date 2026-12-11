@@ -604,6 +604,7 @@ def _populate_min_max(
         if imin == imax:
             continue
         sub_data = field.value[imin:imax, :]
+        # Note, numpy 2.6 is expected to heve minmax which can combine these calls
         min_pos[i, :] = np.min(sub_data, axis=0)
         max_pos[i, :] = np.max(sub_data, axis=0)
 

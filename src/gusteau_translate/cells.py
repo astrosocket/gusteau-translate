@@ -720,6 +720,8 @@ def _create_virtual_dataset_from_cells(
     for cell in cells:
         if cell.count == 0:
             # Need to skip empty cells, HDF5 doesn't handle empty virtual datasets
+            # Without this check, expect a bunch of "can't get selection bounds"
+            # type errors from h5py
             continue
         filename = file_list[cell.file]
         slice_ = np.s_[cell.offset : (cell.offset + cell.count)]
