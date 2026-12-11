@@ -1,0 +1,135 @@
+# Translation style piece for black hole (sink) particles from GIZMO
+# snapshots
+# Note: this follows the current GIZMO sink-particle field naming (Sink_*).
+# Older GIZMO versions (such as the FIRE-2 data release) used a different
+# (BH_*) naming scheme for their black holes; see
+# gizmo-pieces/fire2/bh.yml for a style piece covering those snapshots.
+# Cannot be used as a standalone style file.
+# Version: v0.1.0
+
+PartType5:
+  output_path: /BlackHoles
+  type: GroupTranslation
+  has_particles: true
+  description: "Black hole (sink) particles"
+  tags:
+    - Particles
+    - Massive
+    - Black-hole
+  possible_tags:
+    - Potential
+  pipeline:
+    LinkStep:
+      path: /PartType5
+  children:
+    # Attributes
+    Aliases:
+      constant: ["PartType5"]
+      type: ConstantAttributeTranslation
+
+    # Groups
+    BH:
+      description: >-
+        This subgroup is the primary location to store black hole subgrid
+        quantities
+      tags: []
+      type: CreateGroupTranslation
+
+    # Datasets
+    Coordinates:
+      description: >-
+        [N,3] array where N is the number of black holes (of the given type).
+        Elements [i,0], [i,1], [i,2] give the x, y, z (respectively)
+        coordinate positions of particle "i" in code units
+      units: "U_L"
+      a_scale: 1
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    Velocities:
+      description: >-
+        Spatial velocity. Note that this is stored multiplied by sqrt(a) for
+        cosmological runs
+      units: "U_V"
+      a_scale: 0.5
+      type: ParticleDatasetTranslation
+    Masses:
+      description: >-
+        [N] array of black hole particle masses (in code units). Note that
+        this need not be the same as the black hole (subgrid) mass
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleIDs:
+      description: >-
+        [N] array with the unique integer ID for every black hole.
+        These are the same across snapshots, and can be used to link particles
+        across time.
+      type: ParticleDatasetTranslation
+    Potential:
+      description: >-
+        Gravitational potential energy.
+      output_path: Potentials
+      units: "(U_V)**2"
+      a_scale: -1
+      type: ParticleDatasetTranslation
+    ParticleChildIDsNumber:
+      output_path: SplitTrees
+      description: >-
+        [N] array with a unique sub-number for each parent ParticleID.
+        This distinguishes the different split particles so you can follow them
+        subsequently in time.
+      type: ParticleDatasetTranslation
+    ParticleIDGenerationNumber:
+      output_path: SplitCounts
+      description: >-
+        [N] array saying which generation the particle comes from (how many
+        generations of splits have occurred from the ICs to produce the given
+        particle, along that particles ancestor history
+      type: ParticleDatasetTranslation
+
+
+# The sink-specific fields are more conveniently arranged by output field
+# Note that we already created the group above, otherwise we'd need to create
+# it here
+BlackHoles:
+  BH:
+    Masses:
+      input_path: /PartType5/Sink_Mass
+      description: >-
+        [N] array, the (subgrid) mass of the black hole, which need not be the
+        same as the mass of the particle
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    TotalAccretionRates:
+      input_path: /PartType5/Sink_Mdot
+      description: >-
+        [N] array, the instantaneous accretion rate of the black hole, in code
+        units of mass per time
+      units: "U_M / U_t"
+      type: ParticleDatasetTranslation
+    InitialMasses:
+      input_path: /PartType5/Sink_InitialMass
+      description: >-
+        [N] array, the total particle mass of the black hole when it formed
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    AccretionMassReservoirs:
+      input_path: /PartType5/Sink_Mass_Reservoir
+      description: >-
+        [N] array, the mass in the sub-grid viscous accretion disk of the
+        black hole (legacy name BH_Mass_AlphaDisk)
+      units: "U_M"
+      h_scale: -1
+      type: ParticleDatasetTranslation
+    SpecificAngularMomenta:
+      input_path: /PartType5/Sink_Specific_AngMom
+      description: >-
+        [N,3] array, the specific angular momentum vector of the material
+        accreted by the black hole, as a mass-weighted running average, in
+        code units
+      units: "U_L * U_V"
+      a_scale: 1.5
+      h_scale: -1
+      type: ParticleDatasetTranslation

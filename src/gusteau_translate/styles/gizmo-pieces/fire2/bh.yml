@@ -1,11 +1,11 @@
-# Translation style piece for black hole (sink) particles from GIZMO
+# Translation style piece for black hole (sink) particles from FIRE-2
 # snapshots
-# Note: this follows the current GIZMO sink-particle field naming (Sink_*).
-# Older GIZMO versions used a different (BH_*) naming scheme for their black
-# holes; if your snapshots use those names, a dependent style will need to
-# redefine these fields.
 # Cannot be used as a standalone style file.
 # Version: v0.1.0
+
+# Note: FIRE-2 snapshots use the older GIZMO black hole field naming (BH_*).
+# Current GIZMO instead uses a (Sink_*) naming scheme; see
+# gizmo-pieces/bh.yml for a style piece covering those snapshots.
 
 PartType5:
   output_path: /BlackHoles
@@ -88,52 +88,46 @@ PartType5:
       type: ParticleDatasetTranslation
 
 
-# The sink-specific fields are more conveniently arranged by output field
+# The BH-specific fields are more conveniently arranged by output field
 # Note that we already created the group above, otherwise we'd need to create
 # it here
 BlackHoles:
   BH:
-    Sink_Mass:
-      input_path: /PartType5/Sink_Mass
+    Masses:
+      input_path: /PartType5/BH_Mass
       description: >-
         [N] array, the (subgrid) mass of the black hole, which need not be the
         same as the mass of the particle
       units: "U_M"
       h_scale: -1
       type: ParticleDatasetTranslation
-    Sink_Mdot:
-      input_path: /PartType5/Sink_Mdot
+    TotalAccretionRates:
+      input_path: /PartType5/BH_Mdot
       description: >-
         [N] array, the instantaneous accretion rate of the black hole, in code
         units of mass per time
-      output_path: AccretionRates
       units: "U_M / U_t"
       type: ParticleDatasetTranslation
-    Sink_InitialMass:
-      input_path: /PartType5/Sink_InitialMass
-      description: >-
-        [N] array, the total particle mass of the black hole when it formed
-      output_path: InitialMasses
-      units: "U_M"
-      h_scale: -1
-      type: ParticleDatasetTranslation
-    Sink_Mass_Reservoir:
-      input_path: /PartType5/Sink_Mass_Reservoir
+    AccretionDiskMasses:
+      input_path: /PartType5/BH_Mass_AlphaDisk
       description: >-
         [N] array, the mass in the sub-grid viscous accretion disk of the
-        black hole (legacy name BH_Mass_AlphaDisk)
-      output_path: AlphaDiskMasses
+        black hole
       units: "U_M"
       h_scale: -1
       type: ParticleDatasetTranslation
-    Sink_Specific_AngMom:
-      input_path: /PartType5/Sink_Specific_AngMom
+    AccretionLengths:
+      input_path: /PartType5/BH_AccretionLength
       description: >-
-        [N,3] array, the specific angular momentum vector of the material
-        accreted by the black hole, as a mass-weighted running average, in
-        code units
-      output_path: SpecificAngularMomenta
-      units: "U_L * U_V"
-      a_scale: 1.5
+        [N] array, the full extent of the neighbor accretion radius (kernel
+        length) of the black hole
+      units: "U_L"
+      a_scale: 1
       h_scale: -1
+      type: ParticleDatasetTranslation
+    MergedProgenitorCounts:
+      input_path: /PartType5/BH_NProgs
+      description: >-
+        [N] array, the cumulative number of black holes that have merged into
+        this one (0 if none)
       type: ParticleDatasetTranslation
