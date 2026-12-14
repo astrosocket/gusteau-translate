@@ -79,6 +79,20 @@ The current available styles are
 - `illustrisTNG` - for converting [IllustrisTNG](www.tng-project.org/)-style snapshots
 
 
+## Note on compatability/testing
+
+While we are planning extensive testing on many simulations and snapshots, for the time being we have only tested on the following:
+* Swift-style
+  * The L25n256/CV/CV_3/snapshot_090 from [CAMELS](https://camels.readthedocs.io/en/latest/snapshots.html)
+* Illustris
+  * The L25n256/CV/CV_3/snapshot_090 from [CAMELS](https://camels.readthedocs.io/en/latest/snapshots.html)
+  * TNG100-1, 2, & 3 and TNG50-4 from the [IllustrisTNG project](https://www.tng-project.org/data/)
+* Gizmo/FIRE-2
+  * FIRE-2 core/m12(b, i)_res7100 from the [public release](https://users.flatironinstitute.org/~mgrudic/fire2_public_release/). (Technically the local metaldiff copy, which should be identical)
+  * FIRE-altdm (FIRE-2 based, private)
+
+Please let us know the results if you've tested elsewhere!
+
 
 [^alchemize]: `gusteau-alchemize` and `gusteau-translate` also map to the same command.
 [^swift-style]: This style was built off of the snapshots from the EAGLE simulation as found at [CAMELS](https://camels.readthedocs.io) and so is based on SWIFT v1.0.0
