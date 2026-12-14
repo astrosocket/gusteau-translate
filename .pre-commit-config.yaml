@@ -14,4 +14,4 @@ repos:
   hooks:
     - id: ty
       # the following is required so we don't create a .venv folder/uv.lock file
-      args: [ --isolated ]
+      args: [ --isolated, --group=test ]

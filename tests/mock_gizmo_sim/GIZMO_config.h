@@ -1,0 +1,17 @@
+#define DM_SIDM 2
+#define PMGRID 512
+#define MULTIPLEDOMAINS 16
+#define BOX_PERIODIC 
+#define USE_FFTW3 
+#define HAVE_HDF5 
+#define COOLING 
+#define EVALPOTENTIAL 
+#define OUTPUT_POTENTIAL 
+#define OUTPUT_ACCELERATION 
+#define LONGIDS 
+#define EOS_GAMMA (5.0/3.0)
+#define DEVELOPER_MODE 
+#define SIDMTIMESTEP 
+#define OUTPUT_IN_DOUBLE 
+#define OUTPUT_TIMESTEP 
+#define SIDM_KAPPA 0.0002

@@ -51,6 +51,7 @@ gusteau-alchemize = "gusteau_translate.main:cli"
 gusteau-translate = "gusteau_translate.main:cli"
 alchemize-ls = "gusteau_translate.cli.gls:cli"
 alchemize-recipes = "gusteau_translate.cli.list_styles:cli"
+prepare-gizmo = "gusteau_translate.cli.prepare_gizmo:cli"
 
 [tool.hatch.version]
 source = "vcs"
@@ -106,6 +107,7 @@ convention = "numpy"
 
 [tool.coverage.report]
 skip_empty = true
+skip_covered = true
 exclude_also = [
     "raise NotImplementedError",
     '@(abc\.)?abstractmethod',
@@ -153,9 +155,11 @@ twine = ">=7.0.0,<8"
 pytest = "*"
 coverage = "*"
 pytest-cov = "*"
+hypothesis = ">=6.174.1,<7"
 
 [tool.pixi.feature.ci.tasks]
 test = "pytest"
+test-cov = {cmd = "pytest --cov=src --cov-report term --cov-report html", env = { NUMBA_JIT_COVERAGE="1"}}
 swift-eagle = "python tests/run_swift-eagle.py"
 compare-swift-eagle = "python tests/test_packingcubes.py -i tests/swift-eagle.hdf5"
 test-swift-eagle = [{task="swift-eagle"}, {task="compare-swift-eagle"}]
@@ -191,4 +195,7 @@ docs = { features = ["docs"], solve-group = "prod"}
 [dependency-groups]
 docs = ["markdown-exec[ansi]>=1.13.0,<2"]
 build = ["build>=1.6.1,<2"]
-
+test = [
+    "pytest",
+    "hypothesis"
+]
