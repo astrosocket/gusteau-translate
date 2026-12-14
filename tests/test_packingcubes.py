@@ -169,7 +169,7 @@ def test_conversion(
             if not hasattr(gusteau_ds, "pids"):
                 raise AttributeError("Failed to load gusteau ParticleIDs")
 
-            gpids = cast(np.ndarray, gusteau_ds.pids)
+            gpids = gusteau[f"/{pg}/ParticleIDs"][:][gusteau_ds.index]
 
             # assuming num_slices = 5, sample_percentage=20
             # want a slice no bigger than 4%, but at least 10 if possible
@@ -223,8 +223,10 @@ def test_conversion(
                         actual_dist = np.sqrt(np.sum((coord - actual_coords) ** 2))
                         LOGGER.debug(f"{actual=} {actual_dist=}")
 
-                        break_everything = True
-                        break
+                        raise AssertionError(
+                            f"PID mismatch: original={pid}, "
+                            f"gusteau={gpids[index[0]]}"
+                        )
                 if break_everything:
                     break
             if break_everything:
