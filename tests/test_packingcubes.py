@@ -147,8 +147,8 @@ def test_conversion(
     gusteau_ds = None
 
     with h5py.File(original_file) as original, h5py.File(gusteau_file) as gusteau:
-        pgs = cast(list[str], gusteau["/Header"].attrs["ParticleNames"])
-        pns = cast(np.ndarray, gusteau["/Header"].attrs["ParticleNumbers"])
+        pgs = cast(list[str], gusteau["/Header"].attrs["Particle_names"])
+        pns = cast(np.ndarray, gusteau["/Header"].attrs["Particle_numbers"])
 
         for pg, pn in zip(pgs[:1], pns[:1], strict=True):
             LOGGER.debug(f"Checking {pg} with {pn} particles")
@@ -188,7 +188,7 @@ def test_conversion(
             slice_starts = rng.choice(possible_starts, size=num_slices, replace=False)
             del possible_starts
 
-            opg = gusteau[f"/{pg}"].attrs["Source_Description"]
+            opg = gusteau[f"/{pg}"].attrs["Source_description"]
 
             break_everything = False
 
