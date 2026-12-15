@@ -6,7 +6,7 @@
 # The shared content lives in fire-11.yml, so edit that file to
 # change both styles. The dependency only works in this direction: fire-11
 # cannot depend on fire-15, since the style merge can add fields but not
-# remove metals-15's Subgrid/RProcess entries
+# remove metals-15's Subgrid/RProcess entries.
 
 # Options are specified in the GUSTEAU group
 # This section should **not** be read as part of the specification

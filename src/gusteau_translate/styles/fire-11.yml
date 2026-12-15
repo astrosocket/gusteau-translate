@@ -3,7 +3,6 @@
 # (Wetzel et al. 2023, ApJS 265:44) and the FIRE-2 physics paper
 # (Hopkins et al. 2018, MNRAS 480, 800), modified from the gizmo base
 # style for the FIRE collaboration.
-#
 # If you do not know which metallicity array your snapshot has, try the
 # fire-15 style first so that extra elements are not missed.
 # Version: v0.1.0

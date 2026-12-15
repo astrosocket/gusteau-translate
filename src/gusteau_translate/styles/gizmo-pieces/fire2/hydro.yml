@@ -1,4 +1,4 @@
-# Translation style piece for gas (hydro) particles from GIZMO snapshots
+# Translation style piece for gas (hydro) particles from GIZMO snapshots.
 # This assumes cooling and star formation are enabled (i.e. the standard
 # FIRE-style gas physics fields are present). Fields which are only present
 # with additional physics modules are handled by dependent styles.

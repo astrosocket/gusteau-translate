@@ -1,11 +1,12 @@
-# Translation style piece for black hole (sink) particles from GIZMO
-# snapshots
+# Translation style piece for black hole (sink) particles from
+# GIZMO snapshots.
+# Cannot be used as a standalone style file.
+# Version: v0.1.0
+
 # Note: this follows the current GIZMO sink-particle field naming (Sink_*).
 # Older GIZMO versions (such as the FIRE-2 data release) used a different
 # (BH_*) naming scheme for their black holes; see
 # gizmo-pieces/fire2/bh.yml for a style piece covering those snapshots.
-# Cannot be used as a standalone style file.
-# Version: v0.1.0
 
 PartType5:
   output_path: /BlackHoles

@@ -1,13 +1,12 @@
 # Translation style piece for the standard 11-element (total + 10 species)
 # metallicity array from GIZMO/FIRE snapshots (Flag_Metals = 11; no
 # r-process tracking). This fills in the MassFractions groups created by the
-# hydro and stars pieces
+# hydro and stars pieces.
 # Cannot be used as a standalone style file.
 # Version: v0.1.0
 
 # The Metallicity array columns are more conveniently arranged by output
-# field; the MassFractions groups are created by the hydro and stars
-# pieces
+# field; the MassFractions groups are created by the hydro and stars pieces.
 Gas:
   MassFractions:
     Total:
