@@ -2,7 +2,7 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0
+  - __unix=0=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
@@ -134,7 +134,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/59/1a/0e9a4cf86e470db73a27af634bc43219a475e258e8a66f2da173816543b5/numba-0.68.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -262,7 +262,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/59/1a/0e9a4cf86e470db73a27af634bc43219a475e258e8a66f2da173816543b5/numba-0.68.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -387,7 +387,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/59/1a/0e9a4cf86e470db73a27af634bc43219a475e258e8a66f2da173816543b5/numba-0.68.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -490,7 +490,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wcwidth-0.8.2-pyhd8ed1ab_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/59/1a/0e9a4cf86e470db73a27af634bc43219a475e258e8a66f2da173816543b5/numba-0.68.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -590,7 +590,7 @@ environments:
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/07/f8/41db9de19d7987d6b04715a02b3b40aea467000275d9d758ffaa31af7d50/pydantic_core-2.46.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3a/69/21a7b7abc7327044be15b4f9258a10901ae339bb1d9fe354d662f16d466e/numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/41/48/6450ed9243315322bbc19ac57b9b70d66a20bf1d38d124c96bc4bf6af9ea/scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
@@ -699,7 +699,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wcwidth-0.8.2-pyhd8ed1ab_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/59/1a/0e9a4cf86e470db73a27af634bc43219a475e258e8a66f2da173816543b5/numba-0.68.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -806,7 +806,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wcwidth-0.8.2-pyhd8ed1ab_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/15/b1/40ed74dedc651e0e70cc9e319b2debeb99edb597053ca8c018b9ccb260e6/astropy_iers_data-0.2026.11.30.0.36.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/42/f7/7a3935abdebd5cf18705a5f0335dd6a3a18bef3baa7cb9edc3b6b9922cc8/typing_inspection-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/59/1a/0e9a4cf86e470db73a27af634bc43219a475e258e8a66f2da173816543b5/numba-0.68.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -3343,7 +3343,7 @@ packages:
   - h5py
   - natsort>=8.4.0,<9
   - numpy>=2.4,<3
-  - packingcubes>=0.7.1,<0.8
+  - packingcubes>=0.7.2,<0.8
   - pydantic>=2.13.4,<3
   - ruamel-yaml>=0.19.1,<0.20
   - scipy>=1.18.1,<2
@@ -3362,10 +3362,10 @@ packages:
   version: 0.2026.11.30.0.36.9
   sha256: f44d7463b149629a97d3fed29ac3767c678d161f22fa98d4fa9070c6f59be435
   requires_python: '>=3.11'
-- pypi: https://files.pythonhosted.org/packages/24/41/49aa6089deb67303da65ed345e3b5ec661325a2824ed7bbea6696e4d8a4a/packingcubes-0.7.1-py3-none-any.whl
+- pypi: https://files.pythonhosted.org/packages/31/a6/f098965e2a3849db9a19bcec8257e9bf5bea54a088d9b8d07cb7f9629c06/packingcubes-0.7.2-py3-none-any.whl
   name: packingcubes
-  version: 0.7.1
-  sha256: 4f6ba0ae5c575162ee4243635c4a32e961bf141e1d4427241cd232b163bc035c
+  version: 0.7.2
+  sha256: b40950fc2b8a20ded509ef22bd81d88b39c6632521d357f7a754e067eeb614b9
   requires_dist:
   - numpy
   - h5py
