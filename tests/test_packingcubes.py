@@ -169,7 +169,7 @@ def test_conversion(
             if not hasattr(gusteau_ds, "pids"):
                 raise AttributeError("Failed to load gusteau ParticleIDs")
 
-            gpids = gusteau[f"/{pg}/ParticleIDs"][:][gusteau_ds.index]
+            gpids = cast(np.ndarray, gusteau_ds.pids)
 
             # assuming num_slices = 5, sample_percentage=20
             # want a slice no bigger than 4%, but at least 10 if possible
