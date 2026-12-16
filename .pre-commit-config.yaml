@@ -10,7 +10,7 @@ repos:
     - id: ruff-format
 - repo: https://github.com/astral-sh/ty-pre-commit
   # ty version
-  rev: v0.0.70
+  rev: v1.4.0
   hooks:
     - id: ty
       # the following is required so we don't create a .venv folder/uv.lock file

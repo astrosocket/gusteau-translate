@@ -130,7 +130,7 @@ h5py = ">=3.16.0, <4"
 
 [tool.pixi.feature.style.dependencies]
 ruff = ">=0.17.3,<0.18"
-ty = ">=0.0.70,<0.0.71"
+ty = ">=1.4.0,<2"
 ryl = ">=0.21.0,<0.22"
 
 [tool.pixi.feature.style.tasks]
