@@ -44,7 +44,7 @@ class ParseUnitsStep(TranslationStep):
         normalized = test_quantity.in_base("snapshot")
 
         if not np.allclose(normalized.v, 1.0, rtol=0.01):
-            field.normalized_coeff = normalized.v  # ty: ignore[unresolved-attribute]
+            field.normalized_coeff = normalized.v  # ty: ignore[missing-attribute]
 
         powers_dict = normalized.units.dimensions.as_powers_dict()
 

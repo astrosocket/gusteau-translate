@@ -428,31 +428,36 @@ def correct_header_time(context: TranslationContext):
     from unyt import unyt_quantity
 
     # Defaults are from Planck2015 cosmology
-    H0 = cosmology.get("H0", Planck15.H0)
-    Om0 = cosmology.get("Omega_matter", Planck15.Om0)
-    Ode0 = cosmology.get("Omega_lambda", Planck15.Ode0)
+    # The Planck15 object has all of these fields since it's a FlatLambdaCDM
+    # object (see https://docs.astropy.org/en/latest/api/astropy.cosmology.FlatLambdaCDM.html#astropy.cosmology.FlatLambdaCDM)
+    # but the construction method seems to hide them from static type checkers
+    H0 = cosmology.get("H0", Planck15.H0)  # ty: ignore[missing-attribute]
+    Om0 = cosmology.get("Omega_matter", Planck15.Om0)  # ty: ignore[missing-attribute]
+    Ode0 = cosmology.get("Omega_lambda", Planck15.Ode0)  # ty: ignore[missing-attribute]
     w0 = cosmology.get("w_0", -1.0)
     wa = cosmology.get("w_a", 0)
-    Tcmb0 = cosmology.get("T_CMB_0_SI", Planck15.Tcmb0)
-    Neff = cosmology.get("N_eff", Planck15.Neff)
-    m_nu = cosmology.get("m_nu", Planck15.m_nu)
-    Ob0 = cosmology.get("Omega_baryon", Planck15.Ob0)
+    Tcmb0 = cosmology.get("T_CMB_0_SI", Planck15.Tcmb0)  # ty: ignore[missing-attribute]
+    Neff = cosmology.get("N_eff", Planck15.Neff)  # ty: ignore[missing-attribute]
+    m_nu = cosmology.get("m_nu", Planck15.m_nu)  # ty: ignore[missing-attribute]
+    Ob0 = cosmology.get("Omega_baryon", Planck15.Ob0)  # ty: ignore[missing-attribute]
 
     cosmo = w0waCDM(
-        H0=H0,
-        Om0=Om0,
-        Ode0=Ode0,
-        w0=w0,
-        wa=wa,
-        Tcmb0=Tcmb0,
-        Neff=Neff,
-        m_nu=m_nu,
-        Ob0=Ob0,
+        H0=H0,  # ty: ignore[unknown-argument]
+        Om0=Om0,  # ty: ignore[unknown-argument]
+        Ode0=Ode0,  # ty: ignore[unknown-argument]
+        w0=w0,  # ty: ignore[unknown-argument]
+        wa=wa,  # ty: ignore[unknown-argument]
+        Tcmb0=Tcmb0,  # ty: ignore[unknown-argument]
+        Neff=Neff,  # ty: ignore[unknown-argument]
+        m_nu=m_nu,  # ty: ignore[unknown-argument]
+        Ob0=Ob0,  # ty: ignore[unknown-argument]
     )
 
     z = header["Redshift"]
     time_phys = unyt_quantity(
-        cosmo.age(z), "Gyr", registry=context.quantities["registry"]
+        cosmo.age(z),  # ty: ignore[missing-attribute]
+        "Gyr",
+        registry=context.quantities["registry"],
     )
     time = time_phys.to("s").v / units["Unit_time_PhysCGS"]
     LOGGER.debug(f"Updating /Header.Time to {time}={time_phys}")
