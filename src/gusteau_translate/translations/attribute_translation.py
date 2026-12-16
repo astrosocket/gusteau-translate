@@ -140,10 +140,14 @@ class UnitAttributeTranslation(ConditionalRequiredAttributeTranslation):
 
 @dataclass
 class FileContentsTranslation(AttributeTranslation):
-    """Attribute provided by file contents"""
+    """Attribute provided by file contents
+
+    Generally only need to specify [file_path][file_path].
+    """
 
     _: KW_ONLY
     file_path: str
+    """Path to the file on the local machine or name of built-in style file."""
     input_description: str = "Generated from file"
 
     def __post_init__(self):
