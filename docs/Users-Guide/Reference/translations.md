@@ -23,6 +23,9 @@ icon: lucide/languages
             - ConstantAttributeTranslation
             - SnapshotAttributeTranslation
             - FileContentsAttributeTranslation
+            - ConditionalRequiredAttributeTranslation
+            - UnitAttributeTranslation
+            - FileContentsTranslation
 
 ## Datasets
 
@@ -43,3 +46,4 @@ icon: lucide/languages
         heading_level: 3
         members:
             - GroupTranslation
+            - CreateGroupTranslation

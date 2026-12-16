@@ -38,7 +38,7 @@ class GroupTranslation(FieldTranslation):
     """
     List of potential tags on this group. Tags in this list may not be valid
     depending on presence/absence of children and will be removed from the final
-    list so. 
+    list if so. 
     """
 
     def __post_init__(self):
@@ -61,6 +61,8 @@ class GroupTranslation(FieldTranslation):
 
 @dataclass
 class CreateGroupTranslation(GroupTranslation):
+    """Create a missing group (skips GroupLoadStep)"""
+
     def __post_init__(self):
         self.input_path = ""
         super().__post_init__()
