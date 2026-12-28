@@ -30,7 +30,7 @@ PartType1:
     Coordinates:
       description: >
         [N,3] array where N is the number of particles (of the given type).
-        Elements [i,0], [i,1], [i,3] give the x, y, z (respectively) coordinate
+        Elements [i,0], [i,1], [i,2] give the x, y, z (respectively) coordinate
         positions of particle “i” in code units
       units: U_L
       a_scale: 1
