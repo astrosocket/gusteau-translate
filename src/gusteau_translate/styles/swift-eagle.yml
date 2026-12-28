@@ -810,10 +810,11 @@ PartType1:
   type: GroupTranslation
   description: "Cold dark matter with nbody physics"
   tags:
-    - Group
     - Massive
     - Particles
     - Potential
+  possible_tags:
+    - Group
   has_particles: true
   pipeline:
     LinkStep:
