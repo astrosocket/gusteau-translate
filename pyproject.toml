@@ -19,6 +19,9 @@ dependencies = [
     "natsort>=8.4.0,<9",
     "astropy>=8.0.3,<9",
     "scipy>=1.18.1,<2",
+    # pinning because uv often resolves numpy first
+    # see https://github.com/astral-sh/uv/issues/7020#issuecomment-2329374214
+    "numba>=0.54",
 ]
 name = "gusteau-translate"
 requires-python = ">= 3.13"
